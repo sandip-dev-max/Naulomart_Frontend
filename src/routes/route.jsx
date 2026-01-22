@@ -8,6 +8,8 @@ import Whatsnew from "../pages/user/Whatsnew";
 import Delivery from "../pages/user/Delivery";
 import Cart from "../pages/user/Cart";
 import Wishlist from "../pages/user/Wishlist";
+import UserProfile from "../pages/pages/profile/UserProfile";
+import BrandProducts from "../pages/brand/BrandProducts";
 
 /* ================= ADMIN ================= */
 import AdminRoute from "./AdminRoute";
@@ -20,6 +22,7 @@ import SuperAdminRoute from "./SuperAdminRoute";
 import CreateAdmin from "../pages/admin/CreateAdmin";
 import Admins from "../pages/admin/Admins";
 import AdminProfile from "../pages/admin/AdminProfile";
+import SignUp from "../components/auth/SignUp";
 
 
 export const router = createBrowserRouter([
@@ -34,6 +37,9 @@ export const router = createBrowserRouter([
       { path: "delivery", element: <Delivery /> },
       { path: "cart", element: <Cart /> },
       { path: "wishlist", element: <Wishlist /> },
+      { path: "profile", element: <UserProfile /> },
+      { path: "/brand/:brandName", element: <BrandProducts /> },
+      { path: "/signup", element: <SignUp /> }
     ],
   },
 

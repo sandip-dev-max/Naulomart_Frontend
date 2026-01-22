@@ -1,15 +1,21 @@
+import { useNavigate } from "react-router-dom";
+
 const Brand = ({ image, title, description }) => {
+  const navigate = useNavigate();
+
   return (
-    <div className="w-full p-4 hover:shadow-lg rounded-lg transition-shadow duration-300 bg-white
-                    flex justify-center sm:justify-start items-center gap-4">
+    <div
+      onClick={() => navigate(`/brand/${title}`)}
+      className="cursor-pointer w-full p-4 hover:shadow-lg rounded-lg bg-white flex gap-4"
+    >
       <img
         src={image}
         alt={title}
-        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0"
+        className="w-16 h-16 rounded-full object-cover"
       />
       <div className="hidden sm:flex flex-col">
-        <h1 className="text-base sm:text-lg font-semibold">{title}</h1>
-        <p className="text-xs sm:text-sm text-gray-600">{description}</p>
+        <h1 className="font-semibold">{title}</h1>
+        <p className="text-sm text-gray-600">{description}</p>
       </div>
     </div>
   );

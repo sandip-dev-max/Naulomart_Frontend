@@ -40,7 +40,7 @@ const Footer = () => {
                     className="text-gray-400 hover:text-white transition-colors duration-300"
                     aria-label="social link"
                   >
-                    <Icon className="w-4 h-4" />
+                    {Icon && <Icon className="w-4 h-4" />}
                   </Link>
                 ))}
               </div>

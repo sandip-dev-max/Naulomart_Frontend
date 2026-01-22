@@ -1,77 +1,130 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { APIAuthenticated } from "../http";
 import { STATUSES } from "../global/misc/statuses";
+import { API } from "../http";
 
 const cartSlice = createSlice({
-    name: "cart",
-    initialState: {
-        items: [],
-        status: STATUSES.SUCCESS
+  name: "cart",
+  initialState: {
+    items: [],
+    subtotal: 0,
+    status: STATUSES.IDLE,
+    error: null,
+  },
+  reducers: {
+    setCart(state, action) {
+      state.items = action.payload.items;
+      state.subtotal = action.payload.subtotal;
+      state.error = null;
     },
-    reducers: {
-        setItems(state, action) {
-            state.items = action.payload
-        },
-        setStatus(state, action) {
-            state.status = action.payload
-        },
-        updateItems(state,action){
-          const index = state.items.findIndex(item=>item.product._id === action.payload.productId)
-          if(index !== -1){
-              state.items[index].quantity = action.payload.quantity
-          }
-      },
-    }
-})
+    clearCart(state) {
+      state.items = [];
+      state.subtotal = 0;
+      state.status = STATUSES.IDLE;
+    },
+    setStatus(state, action) {
+      state.status = action.payload;
+    },
+    setError(state, action) {
+      state.error = action.payload;
+      state.status = STATUSES.ERROR;
+    },
+  },
+});
 
-export const { setItems, setStatus, updateItems } = cartSlice.actions;
+export const { setCart, clearCart, setStatus, setError } =
+  cartSlice.actions;
+
 export default cartSlice.reducer;
 
-export function addToCart(productId){
-    return async function addToCartThunk(dispatch){
-      dispatch(setStatus(STATUSES.LOADING));
-      try {
-        const token = localStorage.getItem("token");
-        const headers = token ? { Authorization: `${token}` } : {};
-        const response = await APIAuthenticated.post(`/cart/${productId}`, {}, { headers });
-        dispatch(setItems(response.data.data));
-        dispatch(setStatus(STATUSES.SUCCESS));
-      } catch (error) {
-        console.log("addToCart error:", error.response ? error.response.data : error.message);
-        dispatch(setStatus(STATUSES.ERROR));
-      }
-    }
-  }
-  
-export function fetchCarItems(){
-  return async function fetchCartThunk(dispatch){
-    dispatch(setStatus(STATUSES.LOADING));
-    try {
-      const token = localStorage.getItem("token");
-      const headers = token ? { Authorization: ` ${token}` } : {};
-      const response = await APIAuthenticated.get(`/cart/`, { headers });
-      dispatch(setItems(response.data.data));
-      dispatch(setStatus(STATUSES.SUCCESS));
-    } catch (error) {
-      console.log("fetchCart error:", error.response ? error.response.data : error.message);
-      dispatch(setStatus(STATUSES.ERROR));
-    }
-  }
-}
+/* ======================================================
+   ======================= THUNKS =======================
+   ====================================================== */
 
-export function updateCartItem(produtId, quantity){
-  console.log(produtId, quantity)
-  return async function fetchCartThunk(dispatch){
+/* 🔹 GET MY CART */
+export const fetchMyCart = () => async (dispatch, getState) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const { token } = getState().auth;
+
+    const res = await API.get("/user/cart", {
+      headers: { Authorization: token },
+    });
+
+    dispatch(setCart(res.data.data));
+    dispatch(setStatus(STATUSES.SUCCESS));
+  } catch (err) {
+    dispatch(
+      setError(err.response?.data?.message || "Failed to fetch cart")
+    );
+  }
+};
+
+/* 🔹 ADD TO CART (PRODUCT / BEST DEAL SAFE) */
+export const addToCart =
+  ({ productId, quantity = 1, bestDealsId = null }) =>
+  async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.LOADING));
     try {
-      const token = localStorage.getItem("token");
-      const headers = token ? { Authorization: ` ${token}` } : {};
-      await APIAuthenticated.put(`/cart/${produtId}`, {quantity}, { headers });
-      dispatch(updateItems({produtId,quantity}))
-      dispatch(setStatus(STATUSES.SUCCESS));
-    } catch (error) {
-      console.log("fetchCart error:", error.response ? error.response.data : error.message);
-      dispatch(setStatus(STATUSES.ERROR));
+      const { token } = getState().auth;
+
+      await API.post(
+        "/user/cart",
+        {
+          productId: Number(productId), // 🔥 MUST be number
+          quantity,
+          bestDealsId, // can be null
+        },
+        {
+          headers: { Authorization: token },
+        }
+      );
+
+      dispatch(fetchMyCart());
+    } catch (err) {
+      dispatch(
+        setError(err.response?.data?.message || "Failed to add to cart")
+      );
     }
+  };
+
+/* 🔹 UPDATE CART ITEM */
+export const updateCartItem = (cartItemId, quantity) => async (
+  dispatch,
+  getState
+) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const { token } = getState().auth;
+
+    await API.put(
+      `/user/cart/${cartItemId}`,
+      { quantity },
+      { headers: { Authorization: token } }
+    );
+
+    dispatch(fetchMyCart());
+  } catch (err) {
+    dispatch(setError( err.response?.data?.message || "Failed to update cart"));
   }
-}
+};
+
+
+/* 🔹 DELETE CART ITEM */
+export const deleteCartItem = (cartItemId) => async (
+  dispatch,
+  getState
+) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const { token } = getState().auth;
+
+    await API.delete(`/user/cart/${cartItemId}`, {
+      headers: { Authorization: token },
+    });
+
+    dispatch(fetchMyCart());
+  } catch (err) {
+    dispatch(setError( err.response?.data?.message || "Failed to delete item"));
+  }
+};
+

@@ -1,59 +1,101 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 import { STATUSES } from "../global/misc/statuses";
-import {API} from "../http";
+import { API } from "../http";
 
 const productSlice = createSlice({
   name: "product",
   initialState: {
-    data: [],
+    products: [],
+    selectedProduct: null,
     status: STATUSES.SUCCESS,
-    selectedProduct: {},
+    error: null,
   },
   reducers: {
     setProducts(state, action) {
-      state.data = action.payload;
+      state.products = action.payload;
+      state.error = null;
+    },
+    setSelectedProduct(state, action) {
+      state.selectedProduct = action.payload;
+      state.error = null;
     },
     setStatus(state, action) {
       state.status = action.payload;
     },
-    setselectedProduct(state, action) {
-      state.selectedProduct = action.payload;
+    setError(state, action) {
+      state.error = action.payload;
+      state.status = STATUSES.ERROR;
     },
   },
-  extraReducers: (builder) => {
-    builder
-      .addCase(fetchProducts.pending, (state) => {
-        state.status = STATUSES.LOADING;
-      })
-      .addCase(fetchProducts.fulfilled, (state, action) => {
-        state.data = action.payload;
-        state.status = STATUSES.SUCCESS;
-      })
-      .addCase(fetchProducts.rejected, (state) => {
-        state.status = STATUSES.ERROR;
-      });
-  },
 });
 
-export const { setProducts, setStatus, setselectedProduct } = productSlice.actions;
+export const {
+  setProducts,
+  setSelectedProduct,
+  setStatus,
+  setError,
+} = productSlice.actions;
+
 export default productSlice.reducer;
 
-export const fetchProducts = createAsyncThunk("products/fetch", async () => {
-  const response = await API.get("/admin/products");
-  const data = response.data.data;
-  return data;
-});
+/* ================= THUNKS ================= */
 
-export function fetchProductDetails(productId) {
-  return async function fetchProductDetailsThunk(dispatch) {
-    dispatch(setStatus(STATUSES.LOADING));
-    try {
-      const response = await API.get(`/admin/products/${productId}`);
-      dispatch(setselectedProduct(response.data.data));
-      dispatch(setStatus(STATUSES.SUCCESS));
-    } catch (error) {
-      console.log(error);
-      dispatch(setStatus(STATUSES.ERROR));
-    }
-  };
-}
+// 🔹 Get all products
+export const fetchProducts = () => async (dispatch) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const res = await API.get("/admin/products");
+    dispatch(setProducts(res.data.data));
+    dispatch(setStatus(STATUSES.SUCCESS));
+  } catch (err) {
+    dispatch(
+      setError(err.response?.data?.message || "Failed to fetch products")
+    );
+  }
+};
+
+// 🔹 Get product by ID
+export const fetchProductById = (id) => async (dispatch) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const res = await API.get(`/admin/products/${id}`);
+    dispatch(setSelectedProduct(res.data.data));
+    dispatch(setStatus(STATUSES.SUCCESS));
+  } catch (err) {
+    dispatch(
+      setError(err.response?.data?.message || "Failed to load product")
+    );
+  }
+};
+
+// 🔹 Get products by BRAND ✅ (NEW)
+export const fetchProductsByBrand = (brandName) => async (dispatch) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const res = await API.get(`/admin/products/brand/${brandName}`);
+    dispatch(setProducts(res.data.data));
+    dispatch(setStatus(STATUSES.SUCCESS));
+  } catch (err) {
+    dispatch(
+      setError(
+        err.response?.data?.message || "Failed to fetch products by brand"
+      )
+    );
+  }
+};
+
+// 🔹 Get products by CATEGORY (optional, matches backend)
+export const fetchProductsByCategory = (categoryName) => async (dispatch) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const res = await API.get(`/admin/products/category/${categoryName}`);
+    dispatch(setProducts(res.data.data));
+    dispatch(setStatus(STATUSES.SUCCESS));
+  } catch (err) {
+    dispatch(
+      setError(
+        err.response?.data?.message || "Failed to fetch products by category"
+      )
+    );
+  }
+};

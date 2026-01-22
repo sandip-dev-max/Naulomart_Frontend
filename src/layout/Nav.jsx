@@ -8,27 +8,39 @@ import {
   X,
   LogOut,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import SearchBar from "../components/nav/SearchBar";
-import { categories, NavData } from "../data/nav/data";
+import { categories, NavData, accountData } from "../data/nav/data";
 import SignUp from "../components/auth/SignUp";
 import { logOut } from "../store/authSlice";
 import toast from "react-hot-toast";
 
 const Nav = () => {
   const dispatch = useDispatch();
-  const { token, data } = useSelector((state) => state.auth);
+  const navigate = useNavigate();
 
+  // AUTH
+  const { token, data } = useSelector((state) => state.auth);
   const role = token ? data?.role : "guest";
 
+  // CART
+  const { items = [] } = useSelector((state) => state.cart);
+  const cartCount = items.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  // UI STATE
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
 
   const handleLogout = () => {
     dispatch(logOut());
     toast.success("Logged out successfully");
+    navigate("/");
   };
 
   return (
@@ -50,9 +62,14 @@ const Nav = () => {
               {/* CATEGORIES */}
               <div className="relative">
                 <button
-                  onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
+                  onClick={() =>
+                    setIsCategoriesOpen(!isCategoriesOpen)
+                  }
                   onBlur={() =>
-                    setTimeout(() => setIsCategoriesOpen(false), 150)
+                    setTimeout(
+                      () => setIsCategoriesOpen(false),
+                      150
+                    )
                   }
                   className="flex items-center gap-1 font-medium"
                 >
@@ -67,7 +84,9 @@ const Nav = () => {
                 {isCategoriesOpen && (
                   <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
                     {categories
-                      .filter((cat) => cat.visible.includes(role))
+                      .filter((cat) =>
+                        cat.visible.includes(role)
+                      )
                       .map((category) => (
                         <Link
                           key={category.id}
@@ -102,38 +121,77 @@ const Nav = () => {
 
             {/* RIGHT ICONS */}
             <div className="flex items-center gap-6">
-              {!token ? (
+              {/* ACCOUNT */}
+              <div className="relative hidden sm:block">
                 <button
-                  onClick={() => setShowAuthModal(true)}
-                  className="hidden sm:flex items-center gap-2 hover:text-primary"
+                  onClick={() => {
+                    if (!token) {
+                      setShowAuthModal(true);
+                    } else {
+                      setIsAccountOpen(!isAccountOpen);
+                    }
+                  }}
+                  onBlur={() =>
+                    setTimeout(
+                      () => setIsAccountOpen(false),
+                      150
+                    )
+                  }
+                  className="flex items-center gap-2 font-medium hover:text-primary"
                 >
                   <User className="h-5 w-5" />
-                  <span className="font-medium">Account</span>
+                  <span>Account</span>
+                  {token && (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
                 </button>
-              ) : (
-                <button
-                  onClick={handleLogout}
-                  className="hidden sm:flex items-center gap-2 hover:text-red-600"
-                >
-                  <LogOut className="h-5 w-5" />
-                  <span className="font-medium">Logout</span>
-                </button>
-              )}
 
+                {token && isAccountOpen && (
+                  <div className="absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-lg py-2 z-50">
+                    {accountData
+                      .filter((item) =>
+                        item.visible.includes(role)
+                      )
+                      .map((item) =>
+                        item.title === "Logout" ? (
+                          <button
+                            key={item.id}
+                            onClick={() => {
+                              handleLogout();
+                              setIsAccountOpen(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+                          >
+                            Logout
+                          </button>
+                        ) : (
+                          <Link
+                            key={item.id}
+                            to={item.path}
+                            className="block px-4 py-2 hover:bg-gray-100"
+                            onClick={() =>
+                              setIsAccountOpen(false)
+                            }
+                          >
+                            {item.title}
+                          </Link>
+                        )
+                      )}
+                  </div>
+                )}
+              </div>
+
+              {/* CART */}
               <Link to="/cart" className="relative">
                 <ShoppingCart className="h-5 w-5" />
-                <span className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-green-600 text-xs text-white flex items-center justify-center">
-                  0
-                </span>
+                {cartCount > 0 && (
+                  <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-green-600 text-xs text-white flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
               </Link>
 
-              <Link to="/wishlist" className="relative">
-                <Heart className="h-5 w-5" />
-                <span className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-600 text-xs text-white flex items-center justify-center">
-                  0
-                </span>
-              </Link>
-
+              {/* MOBILE MENU */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="lg:hidden"
@@ -151,22 +209,28 @@ const Nav = () => {
           {/* MOBILE MENU */}
           {isMenuOpen && (
             <div className="lg:hidden mt-4 border-t pt-4 space-y-4">
-              <div>
-                <p className="font-semibold text-sm mb-2">Categories</p>
-                {categories
-                  .filter((cat) => cat.visible.includes(role))
-                  .map((category) => (
-                    <Link
-                      key={category.id}
-                      to={category.path}
-                      className="block py-2"
-                    >
-                      {category.title}
-                    </Link>
-                  ))}
-              </div>
+              <p className="font-semibold text-sm">
+                Categories
+              </p>
 
-              <div className="border-t pt-4 space-y-2">
+              {categories
+                .filter((cat) =>
+                  cat.visible.includes(role)
+                )
+                .map((category) => (
+                  <Link
+                    key={category.id}
+                    to={category.path}
+                    className="block py-2"
+                    onClick={() =>
+                      setIsMenuOpen(false)
+                    }
+                  >
+                    {category.title}
+                  </Link>
+                ))}
+
+              <div className="border-t pt-4">
                 {NavData.filter((item) =>
                   item.visible.includes(role)
                 ).map((item) => (
@@ -174,6 +238,9 @@ const Nav = () => {
                     key={item.id}
                     to={item.path}
                     className="block py-2 font-medium"
+                    onClick={() =>
+                      setIsMenuOpen(false)
+                    }
                   >
                     {item.title}
                   </Link>
@@ -183,20 +250,45 @@ const Nav = () => {
               <div className="border-t pt-4">
                 {!token ? (
                   <button
-                    onClick={() => setShowAuthModal(true)}
+                    onClick={() => {
+                      setShowAuthModal(true);
+                      setIsMenuOpen(false);
+                    }}
                     className="flex items-center gap-2"
                   >
                     <User className="h-5 w-5" />
-                    <span className="font-medium">Account</span>
+                    <span>Login / Signup</span>
                   </button>
                 ) : (
-                  <button
-                    onClick={handleLogout}
-                    className="flex items-center gap-2 text-red-600"
-                  >
-                    <LogOut className="h-5 w-5" />
-                    <span className="font-medium">Logout</span>
-                  </button>
+                  <>
+                    {accountData
+                      .filter((item) =>
+                        item.visible.includes(role)
+                      )
+                      .map((item) =>
+                        item.title === "Logout" ? (
+                          <button
+                            key={item.id}
+                            onClick={handleLogout}
+                            className="flex items-center gap-2 text-red-600 mt-2"
+                          >
+                            <LogOut className="h-5 w-5" />
+                            <span>Logout</span>
+                          </button>
+                        ) : (
+                          <Link
+                            key={item.id}
+                            to={item.path}
+                            className="block py-2 font-medium"
+                            onClick={() =>
+                              setIsMenuOpen(false)
+                            }
+                          >
+                            {item.title}
+                          </Link>
+                        )
+                      )}
+                  </>
                 )}
               </div>
             </div>

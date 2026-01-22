@@ -7,18 +7,12 @@ export const NavData = [
   },
   {
     id: 2,
-    title: "What's New",
-    path: "/whats-new",
-    visible: ["guest", "user", "admin", "superadmin"],
-  },
-  {
-    id: 3,
     title: "Delivery",
     path: "/delivery",
     visible: ["guest", "user", "admin", "superadmin"],
   },
   {
-    id: 4,
+    id: 3,
     title: "Admin Panel",
     path: "/admin",
     visible: ["admin", "superadmin"],
@@ -63,3 +57,18 @@ export const categories = [
     visible: ["guest", "user", "admin", "superadmin"],
   },
 ];
+
+export const accountData = [
+  {
+    id: 1,
+    title: "Profile",
+    path: "/profile",
+    visible: ["guest", "user", "admin", "superadmin"],
+  },
+  {
+    id: 2,
+    title: "Logout",
+    path: "/logout",
+    visible: ["guest", "user", "admin", "superadmin"],
+  }
+]
