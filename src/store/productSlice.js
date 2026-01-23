@@ -68,7 +68,7 @@ export const fetchProductById = (id) => async (dispatch) => {
   }
 };
 
-// 🔹 Get products by BRAND ✅ (NEW)
+// 🔹 Get products by BRAND
 export const fetchProductsByBrand = (brandName) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {

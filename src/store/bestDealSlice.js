@@ -49,10 +49,6 @@ export const {
 
 export default bestDealSlice.reducer;
 
-/* =================================================
-   ===================== THUNKS =====================
-   ================================================= */
-
 /* 🔹 Get ALL Best Deals */
 export const fetchBestDeals = () => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));

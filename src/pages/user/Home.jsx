@@ -80,7 +80,10 @@ const Home = () => {
       <h2 className="container mx-auto mt-8 sm:mt-12 mb-4 sm:mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
         Best Deals
       </h2>
-      <BestDeals />
+      <div className="container mx-auto px-4">
+      <BestDeals />  
+      </div>
+      
 
       {/* ================= BRANDS ================= */}
       <h2 className="container mx-auto mt-12 mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
@@ -142,7 +145,7 @@ const Home = () => {
         Weekly Popular Products
       </h2>
 
-      <div className="container mx-auto grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 p-4">
+      <div className="container mx-auto grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4  p-4">
         {status === STATUSES.LOADING &&
           Array.from({ length: 8 }).map((_, i) => (
             <div

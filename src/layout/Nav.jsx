@@ -58,7 +58,7 @@ const Nav = () => {
             </Link>
 
             {/* DESKTOP MENU */}
-            <div className="hidden lg:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-9">
               {/* CATEGORIES */}
               <div className="relative">
                 <button

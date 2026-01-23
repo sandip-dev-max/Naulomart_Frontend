@@ -70,9 +70,9 @@ export const addToCart =
       await API.post(
         "/user/cart",
         {
-          productId: Number(productId), // 🔥 MUST be number
+          productId: Number(productId),
           quantity,
-          bestDealsId, // can be null
+          bestDealsId,
         },
         {
           headers: { Authorization: token },
