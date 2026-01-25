@@ -6,17 +6,7 @@ import {
   updateMyProfile,
   clearProfile,
 } from "../../../store/userSlice";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Calendar,
-  Users,
-  Pencil,
-  X,
-} from "lucide-react";
-
-/* ================= USER PROFILE ================= */
+import { Mail, Phone, MapPin, Calendar, Users, Pencil, X } from "lucide-react";
 
 const UserProfile = () => {
   const dispatch = useDispatch();
@@ -42,7 +32,6 @@ const UserProfile = () => {
   return (
     <div className="w-full mx-auto p-6">
       <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
-        {/* HEADER */}
         <div className="bg-linear-to-r from-blue-600 to-purple-600 px-8 py-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <img
@@ -69,7 +58,6 @@ const UserProfile = () => {
           </button>
         </div>
 
-        {/* DETAILS */}
         <div className="p-8 grid sm:grid-cols-2 gap-6">
           <Info Icon={Mail} label="Email" value={profile.email} />
           <Info Icon={Phone} label="Phone" value={profile.number} />
@@ -83,14 +71,10 @@ const UserProfile = () => {
         </div>
       </div>
 
-      {open && (
-        <EditUserModal user={profile} onClose={() => setOpen(false)} />
-      )}
+      {open && <EditUserModal user={profile} onClose={() => setOpen(false)} />}
     </div>
   );
 };
-
-/* ================= INFO CARD ================= */
 
 const Info = ({ Icon, label, value }) => (
   <div className="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
@@ -102,8 +86,6 @@ const Info = ({ Icon, label, value }) => (
   </div>
 );
 
-/* ================= EDIT MODAL ================= */
-
 const EditUserModal = ({ user, onClose }) => {
   const dispatch = useDispatch();
 
@@ -111,9 +93,7 @@ const EditUserModal = ({ user, onClose }) => {
     name: user.name || "",
     number: user.number || "",
     address: user.address || "",
-    dateOfBirth: user.dateOfBirth
-      ? user.dateOfBirth.split("T")[0]
-      : "",
+    dateOfBirth: user.dateOfBirth ? user.dateOfBirth.split("T")[0] : "",
     gender: user.gender || "",
   });
 
@@ -121,7 +101,7 @@ const EditUserModal = ({ user, onClose }) => {
   const [preview, setPreview] = useState(
     user.profileImage
       ? `${import.meta.env.VITE_API_URL}/uploads/${user.profileImage}`
-      : "/avatar.png"
+      : "/avatar.png",
   );
 
   const handleSubmit = (e) => {
@@ -131,7 +111,7 @@ const EditUserModal = ({ user, onClose }) => {
       updateMyProfile({
         ...form,
         profileImage: image,
-      })
+      }),
     );
 
     onClose();
@@ -143,7 +123,6 @@ const EditUserModal = ({ user, onClose }) => {
         onSubmit={handleSubmit}
         className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl relative"
       >
-        {/* CLOSE */}
         <button
           type="button"
           onClick={onClose}
@@ -154,7 +133,6 @@ const EditUserModal = ({ user, onClose }) => {
 
         <h3 className="text-xl font-semibold mb-6">Edit Profile</h3>
 
-        {/* IMAGE */}
         <div className="flex flex-col items-center mb-6">
           <label
             htmlFor="profileImage"
@@ -184,7 +162,6 @@ const EditUserModal = ({ user, onClose }) => {
           />
         </div>
 
-        {/* FORM */}
         <div className="space-y-3">
           <input
             value={form.name}
@@ -213,9 +190,7 @@ const EditUserModal = ({ user, onClose }) => {
           <input
             type="date"
             value={form.dateOfBirth}
-            onChange={(e) =>
-              setForm({ ...form, dateOfBirth: e.target.value })
-            }
+            onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })}
             className="w-full border rounded-lg px-3 py-2"
             required
           />

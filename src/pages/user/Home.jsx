@@ -1,15 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import ReactPaginate from "react-paginate";
 
 import { fetchProducts } from "../../store/productSlice";
 import { fetchBrands } from "../../store/brandSlice";
 import { STATUSES } from "../../global/misc/statuses";
 
-// Static UI data
 import { cards } from "../../data/home/categoryData";
 import { helpyoushopData } from "../../data/home/helpYouShop";
 
-// Components
 import Brand from "../../components/home/Brand";
 import BestDeals from "../../components/home/BestDeals";
 import Helpyoushop from "../../components/home/HelpYouShop";
@@ -17,11 +16,9 @@ import Hero from "../../components/home/Hero";
 import Categories from "../../components/home/Categories";
 import ProductCard from "../../components/home/ProductCard";
 
-
 const Home = () => {
   const dispatch = useDispatch();
 
-  /* ================= REDUX STATE ================= */
   const {
     products = [],
     status,
@@ -34,13 +31,25 @@ const Home = () => {
     error: brandError,
   } = useSelector((state) => state.brand);
 
-  /* ================= LOAD DATA ================= */
+  const itemsPerPage = 10;
+  const [currentPage, setCurrentPage] = useState(0);
+
+  const pageCount = Math.ceil(products.length / itemsPerPage);
+
+  const paginatedProducts = products.slice(
+    currentPage * itemsPerPage,
+    (currentPage + 1) * itemsPerPage
+  );
+
+  const handlePageClick = (event) => {
+    setCurrentPage(event.selected);
+  };
+
   useEffect(() => {
     dispatch(fetchProducts());
     dispatch(fetchBrands());
   }, [dispatch]);
 
-  /* ================= HELPERS ================= */
   const getFirstImage = (productImages) => {
     if (!productImages) return null;
 
@@ -56,17 +65,15 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-linear-to-b from-[#fefee3] to-white">
-      {/* ================= HERO ================= */}
       <div className="flex justify-center px-4">
         <Hero />
       </div>
 
-      {/* ================= CATEGORIES ================= */}
-      <h2 className="container mx-auto mt-8 sm:mt-12 mb-4 sm:mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
+      <h2 className="container mx-auto mt-8 mb-6 px-4 text-2xl md:text-3xl font-semibold">
         Shop Our Top Categories
       </h2>
 
-      <div className="container mx-auto px-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 sm:gap-8 pb-12">
+      <div className="container mx-auto px-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 pb-12">
         {cards.map((card) => (
           <Categories
             key={card.id}
@@ -75,22 +82,19 @@ const Home = () => {
           />
         ))}
       </div>
-
-      {/* ================= BEST DEALS ================= */}
-      <h2 className="container mx-auto mt-8 sm:mt-12 mb-4 sm:mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
+  
+      <h2 className="container mx-auto mt-12 mb-6 px-4 text-2xl md:text-3xl font-semibold">
         Best Deals
       </h2>
       <div className="container mx-auto px-4">
-      <BestDeals />  
+        <BestDeals />
       </div>
-      
 
-      {/* ================= BRANDS ================= */}
-      <h2 className="container mx-auto mt-12 mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
+      <h2 className="container mx-auto mt-12 mb-6 px-4 text-2xl md:text-3xl font-semibold">
         Choose by Brand
       </h2>
 
-      <div className="container mx-auto px-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 pb-12">
+      <div className="container mx-auto px-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pb-12">
         {brandStatus === STATUSES.LOADING &&
           Array.from({ length: 4 }).map((_, i) => (
             <div
@@ -116,7 +120,7 @@ const Home = () => {
           ))}
       </div>
 
-      {/* ================= PROMO BANNER ================= */}
+            {/* ================= PROMO BANNER ================= */}
       <div className="relative mt-7 w-full h-[80vh] md:h-[90vh] lg:h-screen overflow-hidden">
         <img
           src="./home.png"
@@ -140,12 +144,11 @@ const Home = () => {
         </div>
       </div>
 
-      {/* ================= PRODUCTS GRID ================= */}
-      <h2 className="container mx-auto mt-8 sm:mt-12 mb-4 sm:mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
+      <h2 className="container mx-auto mt-12 mb-6 px-4 text-2xl md:text-3xl font-semibold">
         Weekly Popular Products
       </h2>
 
-      <div className="container mx-auto grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4  p-4">
+      <div className="container mx-auto grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 p-4">
         {status === STATUSES.LOADING &&
           Array.from({ length: 8 }).map((_, i) => (
             <div
@@ -161,7 +164,7 @@ const Home = () => {
         )}
 
         {status === STATUSES.SUCCESS &&
-          products.map((product) => {
+          paginatedProducts.map((product) => {
             const imageName = getFirstImage(product.productImages);
 
             return (
@@ -181,8 +184,24 @@ const Home = () => {
           })}
       </div>
 
-      {/* ================= HELP YOU SHOP ================= */}
-      <h2 className="container mx-auto mt-8 sm:mt-12 mb-4 sm:mb-6 px-4 text-xl sm:text-2xl md:text-3xl font-semibold">
+      {status === STATUSES.SUCCESS && products.length > itemsPerPage && (
+        <div className="flex justify-center mt-8">
+          <ReactPaginate
+            previousLabel="← Prev"
+            nextLabel="Next →"
+            pageCount={pageCount}
+            onPageChange={handlePageClick}
+            containerClassName="flex gap-2"
+            pageClassName="px-4 py-2 border rounded-lg cursor-pointer hover:bg-gray-100"
+            activeClassName="bg-black text-white"
+            previousClassName="px-4 py-2 border rounded-lg cursor-pointer"
+            nextClassName="px-4 py-2 border rounded-lg cursor-pointer"
+            disabledClassName="opacity-50 cursor-not-allowed"
+          />
+        </div>
+      )}
+
+      <h2 className="container mx-auto mt-12 mb-6 px-4 text-2xl md:text-3xl font-semibold">
         Services to help you shop
       </h2>
 

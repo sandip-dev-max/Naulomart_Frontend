@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const Delivery = () => {
   return (
     <div className=" bg-linear-to-b from-[#fefee3] py-16 px-6">
@@ -80,11 +82,11 @@ const Delivery = () => {
         </div>
 
         {/* CTA */}
-        <div className="flex justify-center mt-12">
+        <Link to="/" className="flex justify-center mt-12">
           <button className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg">
             Start Shopping
           </button>
-        </div>
+        </Link>
 
       </div>
     </div>

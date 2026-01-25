@@ -1,44 +1,48 @@
-import { contactInfo, quickLinks, socialIcons, supportLinks } from "../data/footer/data";
+import { contactInfo, socialIcons } from "../data/footer/data";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="relative w-full overflow-hidden shadow-inner font-inter">
-      {/* Wave background */}
+    <footer className="w-full font-inter">
       <svg
-        viewBox="0 0 1440 300"
+        viewBox="0 0 1440 120"
         preserveAspectRatio="none"
-        className="w-full h-45 sm:h-55 md:h-65"
+        className="w-full h-20"
       >
         <path
           fill="#173f3a"
-          d="M0,160 C200,200 420,140 640,140 860,140 1080,200 1440,170 L1440,300 L0,300 Z"
+          d="M0,60 C240,100 480,40 720,50 960,60 1200,90 1440,70 L1440,120 L0,120 Z"
         />
       </svg>
 
       <div className="bg-[#173f3a] text-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-10 md:py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Brand */}
-            <div>
-              <Link to="/" className="inline-block mb-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+          <div className="flex flex-col md:flex-row md:justify-between gap-8 md:gap-16 lg:gap-24">
+
+            <div className="flex flex-col gap-2">
+              <Link to="/" className="inline-flex items-center">
                 <img
                   src="/logo1.png"
                   alt="NauloMart Logo"
-                  className="h-10 w-auto"
+                  className="h-12 w-auto"
                 />
               </Link>
-              <p className="text-gray-300 text-xs leading-relaxed max-w-sm">
-                NauloMart is your trusted online marketplace delivering quality
-                products at affordable prices across Nepal.
+              <span className="text-[10px] text-gray-400 tracking-wide">
+                Smart Shopping in Nepal
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <p className="text-gray-300 text-[11px] leading-relaxed max-w-xs">
+                Trusted online marketplace delivering quality products across Nepal.
               </p>
-              <div className="flex space-x-3 mt-4">
+
+              <div className="flex space-x-3">
                 {socialIcons.map(({ Icon, to }, idx) => (
                   <Link
                     to={to}
                     key={idx}
-                    className="text-gray-400 hover:text-white transition-colors duration-300"
-                    aria-label="social link"
+                    className="p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition"
                   >
                     {Icon && <Icon className="w-4 h-4" />}
                   </Link>
@@ -46,61 +50,23 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Quick Links */}
             <div>
-              <h3 className="text-sm font-semibold mb-4 tracking-wide">
-                Quick Links
-              </h3>
-              <ul className="space-y-2 text-xs">
-                {quickLinks.map(({ label, to }, idx) => (
-                  <li key={idx}>
-                    <Link
-                      to={to}
-                      className="hover:text-white transition-colors duration-300"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="text-sm font-semibold mb-4 tracking-wide">
-                Support
-              </h3>
-              <ul className="space-y-2 text-xs">
-                {supportLinks.map(({ label, to }, idx) => (
-                  <li key={idx}>
-                    <Link
-                      to={to}
-                      className="hover:text-white transition-colors duration-300"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h3 className="text-sm font-semibold mb-4 tracking-wide">
+              <h3 className="text-xs font-semibold mb-2 tracking-wide uppercase text-gray-100">
                 Contact
               </h3>
-              <ul className="space-y-2 text-xs text-gray-300">
+              <ul className="space-y-1 text-[11px] text-gray-300">
                 {contactInfo.map((info, idx) => (
-                  <li key={idx}>{info}</li>
+                  <li key={idx} className="hover:text-white transition">
+                    {info}
+                  </li>
                 ))}
               </ul>
             </div>
+
           </div>
 
-          {/* Bottom copyright */}
-          <div className="mt-8 border-t border-white/20 pt-3 text-center text-[11px] sm:text-xs text-gray-400 font-light select-none">
-            <span className="block sm:inline">© {new Date().getFullYear()} NauloMart.</span>{" "}
-            <span className="block sm:inline">All rights reserved.</span>
+          <div className="mt-4 border-t border-white/10 pt-2 text-center text-[10px] text-gray-400">
+            © {new Date().getFullYear()} NauloMart. All rights reserved.
           </div>
         </div>
       </div>

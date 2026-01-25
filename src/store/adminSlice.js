@@ -48,8 +48,6 @@ export const {
 
 export default adminSlice.reducer;
 
-/* ===================== THUNKS ===================== */
-
 // 🔹 Fetch all admins
 export const fetchAdmins = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));

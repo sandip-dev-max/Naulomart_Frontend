@@ -28,9 +28,8 @@ const ProductCard = ({
   };
 
   return (
-    <div className="group relative w-full sm:w-65 md:w-70 overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl">
-      
-      {/* IMAGE */}
+    <div className="group relative w-full sm:w-65 md:w-70 overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl">
+
       <div className="relative h-52 w-full overflow-hidden">
         <img
           src={image}
@@ -38,10 +37,8 @@ const ProductCard = ({
           className="h-full w-full object-cover transition-all duration-500 ease-out group-hover:blur-[2px]"
         />
 
-        {/* GRADIENT OVERLAY */}
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-        {/* HOVER TEXT */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4 text-white translate-y-6 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
           <h3 className="text-base font-semibold leading-tight">
             {title}
@@ -52,7 +49,6 @@ const ProductCard = ({
         </div>
       </div>
 
-      {/* CONTENT */}
       <div className="relative p-4">
         <h2 className="text-sm font-medium text-gray-900 transition-all duration-300 group-hover:-translate-y-3 group-hover:opacity-0">
           {title}

@@ -1,31 +1,29 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const SearchBar = () => {
   const [text, setText] = useState("");
+  const navigate = useNavigate();
 
   const submitHandler = (e) => {
     e.preventDefault();
-    console.log(text);
+
+    if (!text.trim()) return;
+
+    navigate(`/search?q=${encodeURIComponent(text)}`);
     setText("");
   };
 
   return (
-    <form
-      onSubmit={(e) => {
-        submitHandler(e);
-      }}
-      className="w-full"
-    >
+    <form onSubmit={submitHandler} className="w-full">
       <div className="relative w-full py-3">
         <input
           type="text"
           value={text}
-          onChange={(e) => {
-            setText(e.target.value);
-          }}
+          onChange={(e) => setText(e.target.value)}
           placeholder="Search Product"
-          className="w-full bg-search border border-border rounded-full py-2.5 px-4 pr-12 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
+          className="w-full bg-search border border-border rounded-full py-2.5 px-4 pr-12 outline-none transition"
         />
 
         <button

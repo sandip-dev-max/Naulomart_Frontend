@@ -18,7 +18,6 @@ export default function BestDeals() {
   );
   const { token } = useSelector((state) => state.auth);
 
-  /* ================= FETCH ================= */
   useEffect(() => {
     if (status === STATUSES.IDLE) {
       dispatch(fetchBestDeals());
@@ -36,7 +35,7 @@ export default function BestDeals() {
     }
   };
 
-  /* ================= ADD TO CART ================= */
+
   const handleAddToCart = (e, item) => {
     e.stopPropagation();
 
@@ -54,10 +53,8 @@ export default function BestDeals() {
     );
   };
 
-  /* ================= UI ================= */
   return (
     <section className="mt-6">
-      {/* EXACT SITE PADDING = 16px */}
       <div className="px-4">
         <Swiper
           slidesPerView="auto"
@@ -70,7 +67,7 @@ export default function BestDeals() {
               key={item.id}
               className="w-65! sm:w-70!"
             >
-              <div className="group relative overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl">
+              <div className="group relative overflow-hidden rounded-2xl  bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl">
 
                 {/* IMAGE */}
                 <div className="relative h-52 w-full overflow-hidden">

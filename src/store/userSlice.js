@@ -36,9 +36,7 @@ export const {
 
 export default userSlice.reducer;
 
-/* ===================== THUNKS ===================== */
-
-/* 🔹 Fetch logged-in user profile */
+// 🔹 Fetch logged-in user
 export const fetchMyProfile = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -58,7 +56,7 @@ export const fetchMyProfile = () => async (dispatch, getState) => {
 };
 
 
-/* 🔹 Update logged-in user (IMAGE + DATA) */
+// 🔹 Update logged-in user
 export const updateMyProfile = (data) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {

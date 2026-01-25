@@ -38,7 +38,6 @@ export const {
 
 export default productSlice.reducer;
 
-/* ================= THUNKS ================= */
 
 // 🔹 Get all products
 export const fetchProducts = () => async (dispatch) => {
@@ -84,7 +83,7 @@ export const fetchProductsByBrand = (brandName) => async (dispatch) => {
   }
 };
 
-// 🔹 Get products by CATEGORY (optional, matches backend)
+// 🔹 Get products by CATEGORY
 export const fetchProductsByCategory = (categoryName) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -99,3 +98,18 @@ export const fetchProductsByCategory = (categoryName) => async (dispatch) => {
     );
   }
 };
+
+export const searchProducts = (query) => async (dispatch) => {
+  dispatch(setStatus(STATUSES.LOADING));
+  try {
+    const res = await API.get(`/admin/products/search?q=${query}`);
+    dispatch(setProducts(res.data.data));
+    dispatch(setStatus(STATUSES.SUCCESS));
+  } catch (err) {
+    dispatch(
+      setError(err.response?.data?.message || "Search failed")
+    );
+  }
+};
+
+

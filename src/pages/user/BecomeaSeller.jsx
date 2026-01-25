@@ -5,19 +5,15 @@ const BecomeaSeller = () => {
   return (
     <div>
       <section className="relative w-full min-h-screen overflow-hidden">
-        {/* Background Image */}
         <img
           src="./Become a Seller.png"
           alt="Become a Seller"
           className="absolute inset-0 w-full h-full object-cover"
         />
 
-        {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/20"></div>
 
-        {/* Content Container */}
         <div className="relative z-10 flex flex-col lg:flex-row flex-wrap items-center justify-between min-h-screen px-6 sm:px-10 lg:px-20 py-12">
-          {/* Left Text */}
           <div className="w-full lg:w-2/3 max-w-4xl text-center lg:text-left mb-12 lg:mb-0">
             <h1 className="text-white font-extrabold leading-tight tracking-tight">
               <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
@@ -41,7 +37,6 @@ const BecomeaSeller = () => {
             </button>
           </div>
 
-          {/* Right Card */}
           <div className="w-full lg:w-1/3 max-w-md bg-white/95 backdrop-blur rounded-2xl shadow-2xl p-7">
             <h2 className="text-2xl font-bold text-gray-800">
               Become a Seller on NauloMart

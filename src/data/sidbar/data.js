@@ -28,7 +28,7 @@ export const menuItems = [
       {
         icon: FaProductHunt,
         label: "Post Products",
-        path: "/admin/customers",
+        path: "/admin/postproducts",
         visible: ["admin", "superadmin"],
       },
       {

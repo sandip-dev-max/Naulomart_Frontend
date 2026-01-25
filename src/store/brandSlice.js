@@ -27,8 +27,7 @@ const brandSlice = createSlice({
 export const { setBrands, setStatus, setError } = brandSlice.actions;
 export default brandSlice.reducer;
 
-/* ================= THUNK ================= */
-
+// 🔹 Get all brands
 export const fetchBrands = () => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {

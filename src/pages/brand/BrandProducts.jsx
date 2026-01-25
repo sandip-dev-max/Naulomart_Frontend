@@ -35,7 +35,6 @@ const BrandProducts = () => {
     }
   };
 
-  /* ✅ JOIN BEST DEALS WITH PRODUCTS */
   const mergedProducts = [
     ...bestDeals
       .map((deal) => {

@@ -18,7 +18,6 @@ const Sidebar = () => {
 
   return (
     <div className="text-sm flex flex-col h-full">
-      {/* ================= MAIN MENU ================= */}
       <div className="flex-1 overflow-auto">
         {menuItems.map((group) => (
           <div key={group.title}>
@@ -42,7 +41,6 @@ const Sidebar = () => {
         ))}
       </div>
 
-      {/* ================= LOGOUT ================= */}
       <div className="mt-auto pt-2">
         {logoutItems.map((group) => (
           <div key={group.title}>

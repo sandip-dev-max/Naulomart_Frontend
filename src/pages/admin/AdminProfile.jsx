@@ -18,7 +18,6 @@ import {
   X,
 } from "lucide-react";
 
-/* ================= ADMIN PROFILE ================= */
 
 const AdminProfile = () => {
   const { id } = useParams();
@@ -42,7 +41,6 @@ const AdminProfile = () => {
   return (
     <div className="w-full mx-auto p-6">
       <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
-        {/* HEADER */}
         <div className="bg-linear-to-r from-blue-600 to-purple-600 px-8 py-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <img
@@ -67,7 +65,6 @@ const AdminProfile = () => {
           </button>
         </div>
 
-        {/* DETAILS */}
         <div className="p-8 grid sm:grid-cols-2 gap-6">
           <Info Icon={ShieldCheck} label="Role" value={selectedAdmin.role} />
           <Info Icon={Mail} label="Email" value={selectedAdmin.email} />
@@ -89,7 +86,6 @@ const AdminProfile = () => {
   );
 };
 
-/* ================= INFO ================= */
 
 const Info = ({ Icon, label, value }) => (
   <div className="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
@@ -101,7 +97,6 @@ const Info = ({ Icon, label, value }) => (
   </div>
 );
 
-/* ================= EDIT MODAL ================= */
 
 const EditAdminModal = ({ admin, onClose }) => {
   const dispatch = useDispatch();
@@ -153,7 +148,6 @@ const EditAdminModal = ({ admin, onClose }) => {
               className="w-28 h-28 rounded-full object-cover ring-4 ring-blue-100"
             />
 
-            {/* Overlay */}
             <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
               <span className="text-white text-sm font-medium">Change</span>
             </div>
