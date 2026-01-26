@@ -6,6 +6,7 @@ import productReducer from "./productSlice";
 import cartReducer from "./cartSlice";
 import brandReducer from "./brandSlice";
 import bestDealsReducer from "./bestDealSlice";
+import adminProductReducer from "./admin/adminProductSlice";
 
 const store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ const store = configureStore({
     cart: cartReducer,
     brand: brandReducer,
     bestDeals: bestDealsReducer,
+    adminProducts: adminProductReducer,
   },
 });
 

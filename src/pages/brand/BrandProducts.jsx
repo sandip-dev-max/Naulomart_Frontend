@@ -72,7 +72,7 @@ const BrandProducts = () => {
     dealStatus === STATUSES.ERROR;
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8">
+    <div className="min-h-screen bg-linear-to-b from-[#fefee3] to-white px-4 py-8">
       <h1 className="container mx-auto mb-8 text-2xl font-semibold">
         Products by <span className="capitalize">{brandName}</span>
       </h1>
