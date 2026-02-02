@@ -19,10 +19,11 @@ import PostProducts from "../pages/admin/PostProducts";
 
 /* ================= SUPER ADMIN ================= */
 import SuperAdminRoute from "./SuperAdminRoute";
-import CreateAdmin from "../pages/admin/CreateAdmin";
 import Admins from "../pages/admin/Admins";
 import AdminProfile from "../pages/admin/AdminProfile";
 import SignUp from "../components/auth/SignUp";
+import Categories from "../pages/admin/Categories";
+import BestDeals from "../pages/admin/BestDeals";
 
 
 export const router = createBrowserRouter([
@@ -51,14 +52,15 @@ export const router = createBrowserRouter([
       { path: "products", element: <AdminProducts /> },
       { path: "orders", element: <AdminOrders /> },
       { path: "postproducts", element: <PostProducts />},
+      { path: "categories", element: <Categories />},
 
       /* ========== SUPER ADMIN ONLY ========== */
       {
         element: <SuperAdminRoute />,
         children: [
-          { path: "create-admin", element: <CreateAdmin /> },
           { path: "admins", element: <Admins /> },
           { path: ":id", element: <AdminProfile /> },
+          { path: "best-deals", element: <BestDeals /> },
         ],
       },
     ],

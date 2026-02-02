@@ -1,7 +1,6 @@
 import { MdDashboard, MdAdminPanelSettings } from "react-icons/md";
 import { FaProductHunt, FaShoppingCart, FaBoxOpen, FaTags, FaDollarSign, FaSignOutAlt } from "react-icons/fa";
-import { LuShieldPlus } from "react-icons/lu";
-import { HiClipboardList } from "react-icons/hi";
+import { AiFillProduct } from "react-icons/ai";
 
 export const menuItems = [
   {
@@ -32,6 +31,12 @@ export const menuItems = [
         visible: ["admin", "superadmin"],
       },
       {
+        icon: AiFillProduct,
+        label: "Best Deals",
+        path: "/admin/best-deals",
+        visible: ["superadmin"],
+      },
+      {
         icon: FaTags,
         label: "Categories",
         path: "/admin/categories",
@@ -42,20 +47,8 @@ export const menuItems = [
         label: "Payments",
         path: "/admin/payments",
         visible: ["admin", "superadmin"],
-      },
+      },            
       {
-        icon: HiClipboardList,
-        label: "Reports",
-        path: "/admin/reports",
-        visible: ["admin", "superadmin"],
-      },
-      {
-        icon: LuShieldPlus,
-        label: "Create Admin",
-        path: "/admin/create-admin",
-        visible: ["superadmin"],
-      },
-            {
         icon: MdAdminPanelSettings,
         label: "Admins",
         path: "/admin/admins",

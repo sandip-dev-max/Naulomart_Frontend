@@ -1,159 +1,81 @@
-import React from "react";
-import {
-  FaUsers,
-  FaShoppingCart,
-  FaBoxOpen,
-  FaDollarSign,
-} from "react-icons/fa";
-
-const stats = [
-  {
-    title: "Total Users",
-    value: "12,540",
-    icon: FaUsers,
-    color: "bg-blue-100 text-blue-600",
-  },
-  {
-    title: "Total Orders",
-    value: "3,280",
-    icon: FaShoppingCart,
-    color: "bg-green-100 text-green-600",
-  },
-  {
-    title: "Total Products",
-    value: "1,150",
-    icon: FaBoxOpen,
-    color: "bg-purple-100 text-purple-600",
-  },
-  {
-    title: "Total Revenue",
-    value: "$248,900",
-    icon: FaDollarSign,
-    color: "bg-yellow-100 text-yellow-600",
-  },
-];
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchAdminDashboard } from "../../store/admin/adminDashboardSlice";
+import { STATUSES } from "../../global/misc/statuses";
 
 const AdminDashboard = () => {
+  const dispatch = useDispatch();
+  const { stats, status, error } = useSelector(
+    (state) => state.adminDashboard
+  );
+
+  useEffect(() => {
+    dispatch(fetchAdminDashboard());
+  }, [dispatch]);
+
+  if (status === STATUSES.LOADING) {
+    return <div className="p-10 text-xl">Loading dashboard...</div>;
+  }
+
+  if (status === STATUSES.ERROR) {
+    return <div className="p-10 text-red-500">{error}</div>;
+  }
+
+  if (!stats) return null;
+
+  const cards = [
+    { title: "Users", value: stats.totalUsers },
+    { title: "Products", value: stats.totalProducts },
+    { title: "Orders", value: stats.totalOrders },
+    { title: "Best Deals", value: stats.totalBestDeals },
+    { title: "Revenue", value: `₹ ${stats.totalRevenue}` },
+  ];
+
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-800">
-          E-commerce Dashboard
-        </h1>
-        <p className="text-gray-500 mt-1">
-          Store overview & performance summary
-        </p>
-      </div>
+    <div className="p-8 space-y-10">
+      <h1 className="text-3xl font-bold">Admin Dashboard</h1>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((item) => (
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        {cards.map((card) => (
           <div
-            key={item.title}
-            className="bg-white rounded-xl shadow p-5 flex items-center gap-4"
+            key={card.title}
+            className="bg-white shadow-md rounded-xl p-6 text-center"
           >
-            <div
-              className={`w-14 h-14 flex items-center justify-center rounded-full ${item.color}`}
-            >
-              <item.icon size={24} />
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-500">{item.title}</p>
-              <h3 className="text-2xl font-bold text-gray-800">
-                {item.value}
-              </h3>
-            </div>
+            <p className="text-gray-500">{card.title}</p>
+            <h2 className="text-2xl font-bold mt-2">{card.value}</h2>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-xl shadow p-6">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">
-            Recent Orders
-          </h2>
+      {/* Recent Orders */}
+      <div className="bg-white shadow-md rounded-xl p-6">
+        <h2 className="text-xl font-semibold mb-4">Recent Orders</h2>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="border-b text-gray-500">
-                <tr>
-                  <th className="text-left py-2">Order ID</th>
-                  <th className="text-left py-2">Customer</th>
-                  <th className="text-left py-2">Status</th>
-                  <th className="text-right py-2">Amount</th>
+        {stats.recentOrders && stats.recentOrders.length > 0 ? (
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b">
+                <th className="py-2 text-left">Order ID</th>
+                <th className="text-left">User</th>
+                <th className="text-left">Amount</th>
+                <th className="text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stats.recentOrders.map((order) => (
+                <tr key={order.id} className="border-b">
+                  <td className="py-2">{order.id}</td>
+                  <td>{order.userId}</td>
+                  <td>₹ {order.totalAmount}</td>
+                  <td className="capitalize">{order.orderStatus}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {[
-                  {
-                    id: "#ORD1021",
-                    customer: "John Doe",
-                    status: "Paid",
-                    amount: "$120",
-                  },
-                  {
-                    id: "#ORD1020",
-                    customer: "Sarah Lee",
-                    status: "Pending",
-                    amount: "$89",
-                  },
-                  {
-                    id: "#ORD1019",
-                    customer: "Mike Ross",
-                    status: "Shipped",
-                    amount: "$340",
-                  },
-                ].map((order) => (
-                  <tr key={order.id} className="border-b last:border-0">
-                    <td className="py-2">{order.id}</td>
-                    <td>{order.customer}</td>
-                    <td>
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs ${
-                          order.status === "Paid"
-                            ? "bg-green-100 text-green-600"
-                            : order.status === "Pending"
-                            ? "bg-yellow-100 text-yellow-600"
-                            : "bg-blue-100 text-blue-600"
-                        }`}
-                      >
-                        {order.status}
-                      </span>
-                    </td>
-                    <td className="text-right font-medium">
-                      {order.amount}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-xl shadow p-6">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">
-            Store Activity
-          </h2>
-
-          <ul className="space-y-4 text-sm">
-            <li className="flex justify-between">
-              <span>New user registered</span>
-              <span className="text-gray-400">5 min ago</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Order #ORD1021 placed</span>
-              <span className="text-gray-400">15 min ago</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Product added</span>
-              <span className="text-gray-400">1 hour ago</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Payment received</span>
-              <span className="text-gray-400">Today</span>
-            </li>
-          </ul>
-        </div>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="text-gray-500">No recent orders available.</p>
+        )}
       </div>
     </div>
   );

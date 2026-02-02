@@ -109,13 +109,16 @@ export function registerAdmin(data) {
       });
 
       dispatch(setStatus(STATUSES.SUCCESS));
+
+      return { success: true }; // ✅ Return success
     } catch (err) {
-      dispatch(
-        setError(err.response?.data?.message || "Admin creation failed")
-      );
+      const message = err.response?.data?.message || "Admin creation failed";
+      dispatch(setError(message));
+      return { success: false, message }; // ✅ Return failure
     }
   };
 }
+
 
 // FORGOT PASSWORD
 export function forgotPassword(email) {
