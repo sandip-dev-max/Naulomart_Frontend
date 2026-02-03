@@ -16,12 +16,12 @@ export const supportLinks = [
 
 export const contactInfo = [
   "Kathmandu, Nepal",
-  "+977 98",
-  "support@naulomart.com",
+  "+977 9845970307",
+  "info.naulomart@gmail.com",
 ];
 
 export const socialIcons = [
-  { Icon: FaFacebookF, to: "#" },
-  { Icon: FaInstagram, to: "#" },
-  { Icon: FaTiktok, to: "#" },
+  { Icon: FaFacebookF, to: "https://www.facebook.com/profile.php?id=61585207017748" },
+  { Icon: FaInstagram, to: "https://www.instagram.com/naulomart/" },
+  { Icon: FaTiktok, to: "https://www.tiktok.com/@naulomart.com" },
 ];
