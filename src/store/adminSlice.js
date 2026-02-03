@@ -24,7 +24,7 @@ const adminSlice = createSlice({
     },
     removeAdmin(state, action) {
       state.admins = state.admins.filter(
-        (admin) => admin.id !== action.payload
+        (admin) => admin.id !== action.payload,
       );
     },
     setStatus(state, action) {
@@ -48,7 +48,6 @@ export const {
 
 export default adminSlice.reducer;
 
-// 🔹 Fetch all admins
 export const fetchAdmins = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -61,13 +60,10 @@ export const fetchAdmins = () => async (dispatch, getState) => {
     dispatch(setAdmins(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to fetch admins")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to fetch admins"));
   }
 };
 
-// 🔹 Fetch single admin by id
 export const fetchAdminById = (id) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -80,13 +76,10 @@ export const fetchAdminById = (id) => async (dispatch, getState) => {
     dispatch(setSelectedAdmin(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to load admin")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to load admin"));
   }
 };
 
-// 🔹 Update admin (IMAGE + DATA)
 export const updateAdmin = (id, data) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -109,13 +102,10 @@ export const updateAdmin = (id, data) => async (dispatch, getState) => {
     dispatch(setSelectedAdmin(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to update admin")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to update admin"));
   }
 };
 
-// 🔹 Delete admin
 export const deleteAdmin = (id) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -128,8 +118,6 @@ export const deleteAdmin = (id) => async (dispatch, getState) => {
     dispatch(removeAdmin(id));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to delete admin")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to delete admin"));
   }
 };

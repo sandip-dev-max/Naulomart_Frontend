@@ -49,7 +49,6 @@ export const {
 
 export default bestDealSlice.reducer;
 
-/* 🔹 Get ALL Best Deals */
 export const fetchBestDeals = () => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -58,14 +57,11 @@ export const fetchBestDeals = () => async (dispatch) => {
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
-      setError(
-        err.response?.data?.message || "Failed to fetch best deals"
-      )
+      setError(err.response?.data?.message || "Failed to fetch best deals"),
     );
   }
 };
 
-/* 🔹 Get Best Deal by ID */
 export const fetchBestDealById = (id) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -74,51 +70,37 @@ export const fetchBestDealById = (id) => async (dispatch) => {
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
-      setError(
-        err.response?.data?.message || "Failed to fetch best deal"
-      )
+      setError(err.response?.data?.message || "Failed to fetch best deal"),
     );
   }
 };
 
-/* 🔹 Get Best Deals by BRAND */
-export const fetchBestDealsByBrand = (brandName) => async (
-  dispatch
-) => {
+export const fetchBestDealsByBrand = (brandName) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
-    const res = await API.get(
-      `/admin/bestdeals/brand/${brandName}`
-    );
+    const res = await API.get(`/admin/bestdeals/brand/${brandName}`);
     dispatch(setProducts(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
       setError(
-        err.response?.data?.message ||
-          "Failed to fetch best deals by brand"
-      )
+        err.response?.data?.message || "Failed to fetch best deals by brand",
+      ),
     );
   }
 };
 
-/* 🔹 Get Best Deals by CATEGORY */
-export const fetchBestDealsByCategory = (categoryName) => async (
-  dispatch
-) => {
+export const fetchBestDealsByCategory = (categoryName) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
-    const res = await API.get(
-      `/admin/bestdeals/category/${categoryName}`
-    );
+    const res = await API.get(`/admin/bestdeals/category/${categoryName}`);
     dispatch(setProducts(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
       setError(
-        err.response?.data?.message ||
-          "Failed to fetch best deals by category"
-      )
+        err.response?.data?.message || "Failed to fetch best deals by category",
+      ),
     );
   }
 };

@@ -29,17 +29,11 @@ const productSlice = createSlice({
   },
 });
 
-export const {
-  setProducts,
-  setSelectedProduct,
-  setStatus,
-  setError,
-} = productSlice.actions;
+export const { setProducts, setSelectedProduct, setStatus, setError } =
+  productSlice.actions;
 
 export default productSlice.reducer;
 
-
-// 🔹 Get all products
 export const fetchProducts = () => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -48,12 +42,11 @@ export const fetchProducts = () => async (dispatch) => {
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
-      setError(err.response?.data?.message || "Failed to fetch products")
+      setError(err.response?.data?.message || "Failed to fetch products"),
     );
   }
 };
 
-// 🔹 Get product by ID
 export const fetchProductById = (id) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -61,13 +54,10 @@ export const fetchProductById = (id) => async (dispatch) => {
     dispatch(setSelectedProduct(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to load product")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to load product"));
   }
 };
 
-// 🔹 Get products by BRAND
 export const fetchProductsByBrand = (brandName) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -77,13 +67,12 @@ export const fetchProductsByBrand = (brandName) => async (dispatch) => {
   } catch (err) {
     dispatch(
       setError(
-        err.response?.data?.message || "Failed to fetch products by brand"
-      )
+        err.response?.data?.message || "Failed to fetch products by brand",
+      ),
     );
   }
 };
 
-// 🔹 Get products by CATEGORY
 export const fetchProductsByCategory = (categoryName) => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -93,8 +82,8 @@ export const fetchProductsByCategory = (categoryName) => async (dispatch) => {
   } catch (err) {
     dispatch(
       setError(
-        err.response?.data?.message || "Failed to fetch products by category"
-      )
+        err.response?.data?.message || "Failed to fetch products by category",
+      ),
     );
   }
 };
@@ -106,10 +95,6 @@ export const searchProducts = (query) => async (dispatch) => {
     dispatch(setProducts(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Search failed")
-    );
+    dispatch(setError(err.response?.data?.message || "Search failed"));
   }
 };
-
-

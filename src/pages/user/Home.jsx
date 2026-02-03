@@ -38,7 +38,7 @@ const Home = () => {
 
   const paginatedProducts = products.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const handlePageClick = (event) => {
@@ -75,14 +75,10 @@ const Home = () => {
 
       <div className="container mx-auto px-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 pb-12">
         {cards.map((card) => (
-          <Categories
-            key={card.id}
-            image={card.image}
-            title={card.title}
-          />
+          <Categories key={card.id} image={card.image} title={card.title} />
         ))}
       </div>
-  
+
       <h2 className="container mx-auto mt-12 mb-6 px-4 text-2xl md:text-3xl font-semibold">
         Best Deals
       </h2>
@@ -120,7 +116,6 @@ const Home = () => {
           ))}
       </div>
 
-            {/* ================= PROMO BANNER ================= */}
       <div className="relative mt-7 w-full h-[80vh] md:h-[90vh] lg:h-screen overflow-hidden">
         <img
           src="./home.png"

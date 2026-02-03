@@ -27,16 +27,11 @@ const userSlice = createSlice({
   },
 });
 
-export const {
-  setProfile,
-  clearProfile,
-  setStatus,
-  setError,
-} = userSlice.actions;
+export const { setProfile, clearProfile, setStatus, setError } =
+  userSlice.actions;
 
 export default userSlice.reducer;
 
-// 🔹 Fetch logged-in user
 export const fetchMyProfile = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -49,14 +44,10 @@ export const fetchMyProfile = () => async (dispatch, getState) => {
     dispatch(setProfile(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to load profile")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to load profile"));
   }
 };
 
-
-// 🔹 Update logged-in user
 export const updateMyProfile = (data) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -69,22 +60,16 @@ export const updateMyProfile = (data) => async (dispatch, getState) => {
       }
     });
 
-    const res = await API.patch(
-      `/auth/user/${authUser.id}`,
-      formData,
-      {
-        headers: {
-          Authorization: token,
-          "Content-Type": "multipart/form-data",
-        },
-      }
-    );
+    const res = await API.patch(`/auth/user/${authUser.id}`, formData, {
+      headers: {
+        Authorization: token,
+        "Content-Type": "multipart/form-data",
+      },
+    });
 
     dispatch(setProfile(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Update failed")
-    );
+    dispatch(setError(err.response?.data?.message || "Update failed"));
   }
 };

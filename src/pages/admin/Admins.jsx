@@ -24,7 +24,8 @@ const Admins = () => {
     dispatch(fetchAdmins());
   }, [dispatch]);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -47,8 +48,6 @@ const Admins = () => {
 
   return (
     <div className="p-4 md:p-6 lg:p-8 space-y-6">
-
-      {/* Header + Create Button */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0">
         <h2 className="text-2xl font-semibold flex items-center gap-2">
           <Shield size={20} /> Admin Management
@@ -60,15 +59,11 @@ const Admins = () => {
           <Plus size={16} /> Create Admin
         </button>
       </div>
-
-      {/* Admin List */}
       <div className="space-y-4">
         {status === STATUSES.LOADING && (
           <p className="text-gray-500">Loading admins...</p>
         )}
         {error && <p className="text-red-500">{error}</p>}
-
-        {/* Desktop Table */}
         <div className="hidden md:block bg-white rounded-xl shadow-md overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm min-w-150">
@@ -114,13 +109,17 @@ const Admins = () => {
           </div>
         </div>
 
-        {/* Mobile Cards */}
         <div className="md:hidden flex flex-col gap-4">
           {admins.map((admin) => (
-            <div key={admin.id} className="bg-white rounded-xl shadow p-4 flex flex-col gap-2">
+            <div
+              key={admin.id}
+              className="bg-white rounded-xl shadow p-4 flex flex-col gap-2"
+            >
               <div className="flex justify-between items-center">
                 <h3 className="font-semibold text-base">{admin.name}</h3>
-                <span className="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-700">{admin.role}</span>
+                <span className="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-700">
+                  {admin.role}
+                </span>
               </div>
               <p className="text-sm break-all">{admin.email}</p>
               <div className="flex flex-wrap gap-2 mt-2">
@@ -146,7 +145,6 @@ const Admins = () => {
         </div>
       </div>
 
-      {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 px-4">
           <div className="bg-white rounded-xl shadow-lg p-6 w-full sm:w-11/12 md:max-w-md lg:max-w-lg relative transform transition-transform duration-200 scale-100">

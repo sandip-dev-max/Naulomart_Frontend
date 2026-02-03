@@ -8,7 +8,7 @@ const orderSlice = createSlice({
   initialState: {
     orders: [],
     myOrders: [],
-    myProductOrders: [], // ✅ IMPORTANT
+    myProductOrders: [],
     selectedOrder: null,
     status: STATUSES.IDLE,
     error: null,
@@ -24,7 +24,7 @@ const orderSlice = createSlice({
       state.error = null;
     },
     setMyProductOrders(state, action) {
-      state.myProductOrders = action.payload; // ✅
+      state.myProductOrders = action.payload;
       state.error = null;
     },
     setSelectedOrder(state, action) {
@@ -101,7 +101,7 @@ export const fetchMyOrders = () => async (dispatch, getState) => {
 
     dispatch(setMyOrders(res.data.data));
     dispatch(setStatus(STATUSES.SUCCESS));
-  } catch  {
+  } catch {
     dispatch(setError("Failed to fetch orders"));
   }
 };
@@ -119,9 +119,7 @@ export const fetchOrdersForMyProducts = () => async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
-      setError(
-        err.response?.data?.message || "Failed to fetch product orders"
-      )
+      setError(err.response?.data?.message || "Failed to fetch product orders"),
     );
   }
 };
@@ -150,7 +148,7 @@ export const cancelMyOrder = (id) => async (dispatch, getState) => {
     const res = await API.put(
       `/user/orders/my-orders/${id}/cancel`,
       {},
-      { headers: { Authorization: token } }
+      { headers: { Authorization: token } },
     );
 
     dispatch(setSuccessMessage(res.data.message));
@@ -181,23 +179,24 @@ export const fetchAllOrders = () => async (dispatch, getState) => {
   }
 };
 
-export const updateOrderStatus = (id, orderStatus) => async (dispatch, getState) => {
-  dispatch(setStatus(STATUSES.LOADING));
-  try {
-    const { token } = getState().auth;
+export const updateOrderStatus =
+  (id, orderStatus) => async (dispatch, getState) => {
+    dispatch(setStatus(STATUSES.LOADING));
+    try {
+      const { token } = getState().auth;
 
-    const res = await API.put(
-      `/user/orders/${id}/status`,
-      { orderStatus },
-      { headers: { Authorization: token } }
-    );
+      const res = await API.put(
+        `/user/orders/${id}/status`,
+        { orderStatus },
+        { headers: { Authorization: token } },
+      );
 
-    dispatch(setSuccessMessage(res.data.message));
-    dispatch(setStatus(STATUSES.SUCCESS));
-  } catch {
-    dispatch(setError("Failed to update order status"));
-  }
-};
+      dispatch(setSuccessMessage(res.data.message));
+      dispatch(setStatus(STATUSES.SUCCESS));
+    } catch {
+      dispatch(setError("Failed to update order status"));
+    }
+  };
 
 export const updatePaymentStatus =
   (id, paymentStatus) => async (dispatch, getState) => {
@@ -208,13 +207,13 @@ export const updatePaymentStatus =
       const res = await API.put(
         `/user/orders/${id}/payment-status`,
         { paymentStatus },
-        { headers: { Authorization: token } }
+        { headers: { Authorization: token } },
       );
 
       dispatch(setSuccessMessage(res.data.message));
       dispatch(setStatus(STATUSES.SUCCESS));
 
-      return res.data; // ✅ IMPORTANT
+      return res.data;
     } catch (err) {
       const message =
         err.response?.data?.message || "Failed to update payment status";
@@ -222,7 +221,6 @@ export const updatePaymentStatus =
       throw new Error(message);
     }
   };
-
 
 export const deleteOrder = (id) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));

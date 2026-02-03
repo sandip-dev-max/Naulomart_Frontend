@@ -18,7 +18,6 @@ const Footer = () => {
       <div className="bg-[#173f3a] text-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
           <div className="flex flex-col md:flex-row md:justify-between gap-8 md:gap-16 lg:gap-24">
-
             <div className="flex flex-col gap-2">
               <Link to="/" className="inline-flex items-center">
                 <img
@@ -34,7 +33,8 @@ const Footer = () => {
 
             <div className="flex flex-col gap-3">
               <p className="text-gray-300 text-[11px] leading-relaxed max-w-xs">
-                Trusted online marketplace delivering quality products across Nepal.
+                Trusted online marketplace delivering quality products across
+                Nepal.
               </p>
 
               <div className="flex space-x-3">
@@ -62,7 +62,6 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
           </div>
 
           <div className="mt-4 border-t border-white/10 pt-2 text-center text-[10px] text-gray-400">

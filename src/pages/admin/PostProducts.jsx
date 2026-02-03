@@ -9,10 +9,6 @@ import {
 } from "../../store/admin/adminProductSlice";
 import { STATUSES } from "../../global/misc/statuses";
 
-/* =======================
-   Initial State
-======================= */
-
 const initialFormState = {
   productName: "",
   productDescription: "",
@@ -29,10 +25,6 @@ const PostProducts = () => {
   const [form, setForm] = useState(initialFormState);
   const [images, setImages] = useState([]);
   const [previewImages, setPreviewImages] = useState([]);
-
-  /* =======================
-     Handlers
-  ======================= */
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -85,10 +77,6 @@ const PostProducts = () => {
     }
   };
 
-  /* =======================
-     Error Toast
-  ======================= */
-
   useEffect(() => {
     if (status === STATUSES.ERROR && error) {
       toast.error(error);
@@ -96,30 +84,19 @@ const PostProducts = () => {
     }
   }, [status, error, dispatch]);
 
-  /* =======================
-     UI
-  ======================= */
-
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="bg-white rounded-3xl shadow-xl overflow-hidden">
-        {/* Header */}
         <div className="px-8 py-6 border-b bg-gray-50">
-          <h2 className="text-3xl font-bold text-gray-800">
-            Add New Product
-          </h2>
+          <h2 className="text-3xl font-bold text-gray-800">Add New Product</h2>
           <p className="text-sm text-gray-500 mt-1">
             Fill in product details and upload images
           </p>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-8 space-y-8">
-          {/* Product Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">
-              Product Information
-            </h3>
+            <h3 className="text-lg font-semibold mb-4">Product Information</h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <input
@@ -184,14 +161,13 @@ const PostProducts = () => {
             />
           </div>
 
-          {/* Images */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">
-              Product Images
-            </h3>
+            <h3 className="text-lg font-semibold mb-4">Product Images</h3>
 
-            <label className="flex items-center justify-center gap-2 border-2 border-dashed
-                              rounded-xl p-6 cursor-pointer hover:bg-gray-50 transition">
+            <label
+              className="flex items-center justify-center gap-2 border-2 border-dashed
+                              rounded-xl p-6 cursor-pointer hover:bg-gray-50 transition"
+            >
               <Upload size={20} />
               <span className="font-medium">Upload Images</span>
               <input
@@ -230,7 +206,6 @@ const PostProducts = () => {
             )}
           </div>
 
-          {/* Submit */}
           <div className="pt-4">
             <button
               type="submit"
@@ -238,9 +213,7 @@ const PostProducts = () => {
               className="w-full bg-black text-white py-4 rounded-2xl text-lg font-semibold
                          hover:bg-gray-900 transition disabled:opacity-60"
             >
-              {status === STATUSES.LOADING
-                ? "Uploading..."
-                : "Add Product"}
+              {status === STATUSES.LOADING ? "Uploading..." : "Add Product"}
             </button>
           </div>
         </form>

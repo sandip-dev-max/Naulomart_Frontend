@@ -12,11 +12,11 @@ const BrandProducts = () => {
   const dispatch = useDispatch();
 
   const { products = [], status: productStatus } = useSelector(
-    (state) => state.product
+    (state) => state.product,
   );
 
   const { products: bestDeals = [], status: dealStatus } = useSelector(
-    (state) => state.bestDeals
+    (state) => state.bestDeals,
   );
 
   useEffect(() => {
@@ -38,9 +38,7 @@ const BrandProducts = () => {
   const mergedProducts = [
     ...bestDeals
       .map((deal) => {
-        const product = products.find(
-          (p) => p.id === deal.productId
-        );
+        const product = products.find((p) => p.id === deal.productId);
         if (!product) return null;
 
         return {
@@ -53,10 +51,7 @@ const BrandProducts = () => {
       .filter(Boolean),
 
     ...products
-      .filter(
-        (p) =>
-          !bestDeals.some((deal) => deal.productId === p.id)
-      )
+      .filter((p) => !bestDeals.some((deal) => deal.productId === p.id))
       .map((p) => ({
         ...p,
         _type: "product",
@@ -64,12 +59,10 @@ const BrandProducts = () => {
   ];
 
   const isLoading =
-    productStatus === STATUSES.LOADING ||
-    dealStatus === STATUSES.LOADING;
+    productStatus === STATUSES.LOADING || dealStatus === STATUSES.LOADING;
 
   const isError =
-    productStatus === STATUSES.ERROR ||
-    dealStatus === STATUSES.ERROR;
+    productStatus === STATUSES.ERROR || dealStatus === STATUSES.ERROR;
 
   return (
     <div className="min-h-screen bg-linear-to-b from-[#fefee3] to-white px-4 py-8">

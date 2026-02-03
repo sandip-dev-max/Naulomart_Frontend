@@ -24,11 +24,11 @@ const adminDashboardSlice = createSlice({
   },
 });
 
-export const { setDashboard, setStatus, setError } = adminDashboardSlice.actions;
+export const { setDashboard, setStatus, setError } =
+  adminDashboardSlice.actions;
 
 export default adminDashboardSlice.reducer;
 
-/* ================= FETCH DASHBOARD ================= */
 export const fetchAdminDashboard = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
 
@@ -36,8 +36,6 @@ export const fetchAdminDashboard = () => async (dispatch, getState) => {
     const { token } = getState().auth;
 
     if (!token) throw new Error("No auth token found");
-
-    // ✅ SEND RAW TOKEN (NO Bearer)
     APIAuthenticated.defaults.headers.common["Authorization"] = token;
 
     const res = await APIAuthenticated.get("/admin/dashboard");
@@ -47,7 +45,7 @@ export const fetchAdminDashboard = () => async (dispatch, getState) => {
   } catch (err) {
     console.error("Dashboard fetch error:", err.response || err.message || err);
     dispatch(
-      setError(err.response?.data?.message || "Failed to load dashboard")
+      setError(err.response?.data?.message || "Failed to load dashboard"),
     );
   }
 };

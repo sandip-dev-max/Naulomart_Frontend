@@ -68,13 +68,9 @@ const PostBrand = () => {
         Add Brand
       </button>
 
-      {/* MODAL */}
       {isOpen && (
         <div className="fixed inset-0 bg-black/50 bg-opacity-40 flex justify-center items-center z-50">
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white p-6 rounded w-96"
-          >
+          <form onSubmit={handleSubmit} className="bg-white p-6 rounded w-96">
             <h2 className="text-xl mb-4">
               {editingBrand ? "Edit Brand" : "Add Brand"}
             </h2>
@@ -113,11 +109,9 @@ const PostBrand = () => {
         </div>
       )}
 
-      {/* STATUS */}
       {status === STATUSES.LOADING && <p>Loading...</p>}
       {error && <p className="text-red-500">{error}</p>}
 
-      {/* LIST */}
       <ul className="space-y-2 mt-4">
         {brands.map((brand) => (
           <li

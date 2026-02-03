@@ -11,9 +11,11 @@ import CheckoutModal from "../../components/cart/CheckoutModal";
 
 const Cart = () => {
   const dispatch = useDispatch();
-  const { items = [], subtotal = 0, status: cartStatus } = useSelector(
-    (state) => state.cart
-  );
+  const {
+    items = [],
+    subtotal = 0,
+    status: cartStatus,
+  } = useSelector((state) => state.cart);
 
   const [loadingItemId, setLoadingItemId] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -139,7 +141,8 @@ const Cart = () => {
 
                     <div className="flex items-center gap-4">
                       <p className="font-semibold">
-                        Rs {(
+                        Rs{" "}
+                        {(
                           Number(item.product?.productPrice) * item.quantity
                         ).toFixed(2)}
                       </p>
@@ -182,7 +185,6 @@ const Cart = () => {
         </div>
       </div>
 
-      {/* Checkout Modal */}
       {isModalOpen && (
         <CheckoutModal
           isOpen={isModalOpen}

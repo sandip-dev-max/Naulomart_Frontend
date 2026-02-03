@@ -1,19 +1,9 @@
 import { useState, useEffect, memo } from "react";
-import {
-  User,
-  ShoppingCart,
-  ChevronDown,
-  Menu,
-  X,
-  LogOut,
-} from "lucide-react";
+import { User, ShoppingCart, ChevronDown, Menu, X, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import SearchBar from "../components/nav/SearchBar";
-import {
-  NavData,
-  accountData,
-} from "../data/nav/data";
+import { NavData, accountData } from "../data/nav/data";
 import SignUp from "../components/auth/SignUp";
 import { logOut } from "../store/authSlice";
 import { fetchMyCart } from "../store/cartSlice";
@@ -23,19 +13,13 @@ const Nav = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  /* ================= AUTH ================= */
   const { token, data } = useSelector((state) => state.auth);
   const role = token ? data?.role : "guest";
 
-  /* ================= CART ================= */
   const cartCount = useSelector((state) =>
-    state.cart.items.reduce(
-      (total, item) => total + item.quantity,
-      0
-    )
+    state.cart.items.reduce((total, item) => total + item.quantity, 0),
   );
 
-  /* ================= UI STATE ================= */
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -57,7 +41,6 @@ const Nav = () => {
       <nav className="sticky top-0 z-50 bg-[#fefee3] shadow-sm">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between gap-4">
-            {/* LOGO */}
             <Link to="/" className="flex items-center">
               <img
                 src="/logo1.png"
@@ -66,29 +49,25 @@ const Nav = () => {
               />
             </Link>
 
-            {/* DESKTOP NAV */}
             <div className="hidden lg:flex items-center gap-9">
-              {NavData.filter((item) =>
-                item.visible.includes(role)
-              ).map((item) => (
-                <Link
-                  key={item.id}
-                  to={item.path}
-                  className="font-medium hover:text-primary"
-                >
-                  {item.title}
-                </Link>
-              ))}
+              {NavData.filter((item) => item.visible.includes(role)).map(
+                (item) => (
+                  <Link
+                    key={item.id}
+                    to={item.path}
+                    className="font-medium hover:text-primary"
+                  >
+                    {item.title}
+                  </Link>
+                ),
+              )}
             </div>
 
-            {/* SEARCH */}
             <div className="hidden md:flex flex-1 max-w-md">
               <SearchBar />
             </div>
 
-            {/* RIGHT ICONS */}
             <div className="flex items-center gap-6">
-              {/* ACCOUNT */}
               <div className="relative hidden sm:block">
                 <button
                   onClick={() => {
@@ -98,27 +77,18 @@ const Nav = () => {
                       setIsAccountOpen(!isAccountOpen);
                     }
                   }}
-                  onBlur={() =>
-                    setTimeout(
-                      () => setIsAccountOpen(false),
-                      150
-                    )
-                  }
+                  onBlur={() => setTimeout(() => setIsAccountOpen(false), 150)}
                   className="flex items-center gap-2 font-medium hover:text-primary"
                 >
                   <User className="h-5 w-5" />
                   <span>Account</span>
-                  {token && (
-                    <ChevronDown className="h-4 w-4" />
-                  )}
+                  {token && <ChevronDown className="h-4 w-4" />}
                 </button>
 
                 {token && isAccountOpen && (
                   <div className="absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-lg py-2 z-50">
                     {accountData
-                      .filter((item) =>
-                        item.visible.includes(role)
-                      )
+                      .filter((item) => item.visible.includes(role))
                       .map((item) =>
                         item.title === "Logout" ? (
                           <button
@@ -133,19 +103,16 @@ const Nav = () => {
                             key={item.id}
                             to={item.path}
                             className="block px-4 py-2 hover:bg-gray-100"
-                            onClick={() =>
-                              setIsAccountOpen(false)
-                            }
+                            onClick={() => setIsAccountOpen(false)}
                           >
                             {item.title}
                           </Link>
-                        )
+                        ),
                       )}
                   </div>
                 )}
               </div>
 
-              {/* CART */}
               <Link to="/cart" className="relative">
                 <ShoppingCart className="h-5 w-5" />
                 {cartCount > 0 && (
@@ -155,7 +122,6 @@ const Nav = () => {
                 )}
               </Link>
 
-              {/* MOBILE TOGGLE */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="lg:hidden"
@@ -165,34 +131,27 @@ const Nav = () => {
             </div>
           </div>
 
-          {/* MOBILE SEARCH */}
           <div className="md:hidden mt-3">
             <SearchBar />
           </div>
 
-          {/* ================= MOBILE MENU ================= */}
           {isMenuOpen && (
             <div className="lg:hidden pt-4 space-y-4">
-              
-              {/* NAV LINKS */}
               <div className="border-t pt-4">
-                {NavData.filter((item) =>
-                  item.visible.includes(role)
-                ).map((item) => (
-                  <Link
-                    key={item.id}
-                    to={item.path}
-                    className="block py-2 font-medium"
-                    onClick={() =>
-                      setIsMenuOpen(false)
-                    }
-                  >
-                    {item.title}
-                  </Link>
-                ))}
+                {NavData.filter((item) => item.visible.includes(role)).map(
+                  (item) => (
+                    <Link
+                      key={item.id}
+                      to={item.path}
+                      className="block py-2 font-medium"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  ),
+                )}
               </div>
 
-              {/* ACCOUNT */}
               <div className="border-t pt-4">
                 {!token ? (
                   <button
@@ -220,9 +179,7 @@ const Nav = () => {
         </div>
       </nav>
 
-      {showAuthModal && (
-        <SignUp onClose={() => setShowAuthModal(false)} />
-      )}
+      {showAuthModal && <SignUp onClose={() => setShowAuthModal(false)} />}
     </>
   );
 };

@@ -31,19 +31,16 @@ const adminBestDealsSlice = createSlice({
   },
 });
 
-export const { setDeals, setStatus, setError, resetState } = adminBestDealsSlice.actions;
+export const { setDeals, setStatus, setError, resetState } =
+  adminBestDealsSlice.actions;
 export default adminBestDealsSlice.reducer;
 
-// ======================= Async Thunks =======================
-
-// Helper to get token
 const getAuthHeader = (getState) => {
   const token = getState().auth.token;
   if (!token) throw new Error("No auth token found");
-  return { Authorization: token }; // <-- NO Bearer
+  return { Authorization: token };
 };
 
-// Fetch all best deals
 export const fetchBestDeals = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -53,41 +50,48 @@ export const fetchBestDeals = () => async (dispatch, getState) => {
     dispatch(setDeals(res.data.data || []));
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(setError(err.response?.data?.message || "Failed to fetch best deals"));
-  }
-};
-
-// Add a new best deal
-export const addBestDeal = ({ productName, categoryName, discountPercent }) => async (dispatch, getState) => {
-  dispatch(setStatus(STATUSES.LOADING));
-  try {
-    await APIAuthenticated.post(
-      "/admin/bestdeals",
-      { productName, categoryName, discountPercent },
-      { headers: getAuthHeader(getState) }
+    dispatch(
+      setError(err.response?.data?.message || "Failed to fetch best deals"),
     );
-    dispatch(fetchBestDeals());
-  } catch (err) {
-    dispatch(setError(err.response?.data?.message || "Failed to add best deal"));
   }
 };
 
-// Update a best deal
-export const updateBestDeal = ({ bestDealId, discountPercent, isActive }) => async (dispatch, getState) => {
-  dispatch(setStatus(STATUSES.LOADING));
-  try {
-    await APIAuthenticated.put(
-      `/admin/bestdeals/${bestDealId}`,
-      { discountPercent, isActive },
-      { headers: getAuthHeader(getState) }
-    );
-    dispatch(fetchBestDeals());
-  } catch (err) {
-    dispatch(setError(err.response?.data?.message || "Failed to update best deal"));
-  }
-};
+export const addBestDeal =
+  ({ productName, categoryName, discountPercent }) =>
+  async (dispatch, getState) => {
+    dispatch(setStatus(STATUSES.LOADING));
+    try {
+      await APIAuthenticated.post(
+        "/admin/bestdeals",
+        { productName, categoryName, discountPercent },
+        { headers: getAuthHeader(getState) },
+      );
+      dispatch(fetchBestDeals());
+    } catch (err) {
+      dispatch(
+        setError(err.response?.data?.message || "Failed to add best deal"),
+      );
+    }
+  };
 
-// Delete a best deal
+export const updateBestDeal =
+  ({ bestDealId, discountPercent, isActive }) =>
+  async (dispatch, getState) => {
+    dispatch(setStatus(STATUSES.LOADING));
+    try {
+      await APIAuthenticated.put(
+        `/admin/bestdeals/${bestDealId}`,
+        { discountPercent, isActive },
+        { headers: getAuthHeader(getState) },
+      );
+      dispatch(fetchBestDeals());
+    } catch (err) {
+      dispatch(
+        setError(err.response?.data?.message || "Failed to update best deal"),
+      );
+    }
+  };
+
 export const deleteBestDeal = (bestDealId) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -96,6 +100,8 @@ export const deleteBestDeal = (bestDealId) => async (dispatch, getState) => {
     });
     dispatch(fetchBestDeals());
   } catch (err) {
-    dispatch(setError(err.response?.data?.message || "Failed to delete best deal"));
+    dispatch(
+      setError(err.response?.data?.message || "Failed to delete best deal"),
+    );
   }
 };

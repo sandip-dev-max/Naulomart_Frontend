@@ -49,18 +49,11 @@ const authSlice = createSlice({
   },
 });
 
-export const {
-  setUser,
-  setToken,
-  setResetToken,
-  setStatus,
-  setError,
-  logOut,
-} = authSlice.actions;
+export const { setUser, setToken, setResetToken, setStatus, setError, logOut } =
+  authSlice.actions;
 
 export default authSlice.reducer;
 
-// REGISTER NORMAL USER
 export function registerUser(data) {
   return async (dispatch) => {
     dispatch(setStatus(STATUSES.LOADING));
@@ -68,15 +61,16 @@ export function registerUser(data) {
       const res = await API.post("/auth", data);
       dispatch(setUser(res.data.data));
       dispatch(setStatus(STATUSES.SUCCESS));
+
+      return { success: true, data: res.data.data };
     } catch (err) {
-      dispatch(
-        setError(err.response?.data?.message || "Registration failed")
-      );
+      const message = err.response?.data?.message || "Registration failed";
+      dispatch(setError(message));
+      return { success: false, message };
     }
   };
 }
 
-// LOGIN USER / ADMIN / SUPERADMIN
 export function loginUser(data) {
   return async (dispatch) => {
     dispatch(setStatus(STATUSES.LOADING));
@@ -89,13 +83,12 @@ export function loginUser(data) {
       dispatch(setStatus(STATUSES.SUCCESS));
     } catch (err) {
       dispatch(
-        setError(err.response?.data?.message || "Invalid email or password")
+        setError(err.response?.data?.message || "Invalid email or password"),
       );
     }
   };
 }
 
-// REGISTER ADMIN
 export function registerAdmin(data) {
   return async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.LOADING));
@@ -110,17 +103,15 @@ export function registerAdmin(data) {
 
       dispatch(setStatus(STATUSES.SUCCESS));
 
-      return { success: true }; // ✅ Return success
+      return { success: true };
     } catch (err) {
       const message = err.response?.data?.message || "Admin creation failed";
       dispatch(setError(message));
-      return { success: false, message }; // ✅ Return failure
+      return { success: false, message };
     }
   };
 }
 
-
-// FORGOT PASSWORD
 export function forgotPassword(email) {
   return async (dispatch) => {
     dispatch(setStatus(STATUSES.LOADING));
@@ -128,14 +119,11 @@ export function forgotPassword(email) {
       await API.post("/auth/forgotPassword", { email });
       dispatch(setStatus(STATUSES.SUCCESS));
     } catch (err) {
-      dispatch(
-        setError(err.response?.data?.message || "Failed to send OTP")
-      );
+      dispatch(setError(err.response?.data?.message || "Failed to send OTP"));
     }
   };
 }
 
-// VERIFY OTP
 export function verifyOtp({ email, otp }) {
   return async (dispatch) => {
     dispatch(setStatus(STATUSES.LOADING));
@@ -149,7 +137,6 @@ export function verifyOtp({ email, otp }) {
   };
 }
 
-// RESET PASSWORD
 export function resetPassword({ newPassword, confirmPassword }) {
   return async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.LOADING));
@@ -167,7 +154,7 @@ export function resetPassword({ newPassword, confirmPassword }) {
       dispatch(setStatus(STATUSES.SUCCESS));
     } catch (err) {
       dispatch(
-        setError(err.response?.data?.message || "Password reset failed")
+        setError(err.response?.data?.message || "Password reset failed"),
       );
     }
   };

@@ -9,13 +9,13 @@ export const menuItems = [
       {
         icon: MdDashboard,
         label: "Dashboard",
-        path: "/admin",
-        visible: ["admin", "superadmin"],
+        path: "/admin/dashboard",
+        visible: ["superadmin"],
       },
       {
         icon: FaBoxOpen,
         label: "Products",
-        path: "/admin/products",
+        path: "/admin",
         visible: ["admin", "superadmin"],
       },
       {

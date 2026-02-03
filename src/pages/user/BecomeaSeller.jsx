@@ -53,7 +53,6 @@ const BecomeaSeller = () => {
               Contact Us for Access
             </h3>
 
-            {/* Social Links */}
             <div className="flex justify-center gap-6 mt-5">
               <Link
                 to="https://api.whatsapp.com/message/P2LICPEUG3BYK1?autoload=1&app_absent=0"

@@ -11,7 +11,9 @@ import { toast } from "react-hot-toast";
 
 const Categories = () => {
   const dispatch = useDispatch();
-  const { categories, status, error } = useSelector((state) => state.categories);
+  const { categories, status, error } = useSelector(
+    (state) => state.categories,
+  );
 
   const [editId, setEditId] = useState(null);
   const [categoryName, setCategoryName] = useState("");
@@ -25,7 +27,6 @@ const Categories = () => {
     if (error) toast.error(error);
   }, [error]);
 
-  /* ---------- ADD ---------- */
   const handleAdd = () => {
     if (!newCategory.trim()) {
       toast.error("Category name is required");
@@ -36,7 +37,6 @@ const Categories = () => {
     setNewCategory("");
   };
 
-  /* ---------- DELETE ---------- */
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this category?")) {
       dispatch(deleteCategory(id));
@@ -44,7 +44,6 @@ const Categories = () => {
     }
   };
 
-  /* ---------- EDIT ---------- */
   const handleEditClick = (cat) => {
     setEditId(cat.id);
     setCategoryName(cat.categoryName);
@@ -67,9 +66,10 @@ const Categories = () => {
 
   return (
     <div className="p-4 sm:p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-4 text-center sm:text-left">Categories</h2>
+      <h2 className="text-2xl font-bold mb-4 text-center sm:text-left">
+        Categories
+      </h2>
 
-      {/* ---------- ADD CATEGORY ---------- */}
       <div className="flex flex-col sm:flex-row gap-2 mb-6">
         <input
           type="text"

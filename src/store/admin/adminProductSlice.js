@@ -77,10 +77,8 @@ export const updateProduct =
       await APIAuthenticated.put(`/admin/products/${id}`, data, {
         headers: {
           Authorization: token,
-          // IMPORTANT: Do NOT set Content-Type header here! Let browser handle it.
         },
         transformRequest: (data, headers) => {
-          // Delete content-type to allow multipart/form-data boundary set by browser
           delete headers["Content-Type"];
           return data;
         },

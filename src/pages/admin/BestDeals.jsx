@@ -11,9 +11,11 @@ import { toast } from "react-hot-toast";
 
 const BestDeals = () => {
   const dispatch = useDispatch();
-  const { deals = [], status, error } = useSelector(
-    (state) => state.adminBestDeals
-  );
+  const {
+    deals = [],
+    status,
+    error,
+  } = useSelector((state) => state.adminBestDeals);
 
   const [newDeal, setNewDeal] = useState({
     productName: "",
@@ -47,7 +49,9 @@ const BestDeals = () => {
 
   const handleUpdate = () => {
     if (!editDiscount) return toast.error("Discount percent is required");
-    dispatch(updateBestDeal({ bestDealId: editId, discountPercent: editDiscount }));
+    dispatch(
+      updateBestDeal({ bestDealId: editId, discountPercent: editDiscount }),
+    );
     setEditId(null);
     setEditDiscount("");
     toast.success("Best deal updated");
@@ -65,29 +69,35 @@ const BestDeals = () => {
 
   return (
     <div className="p-4 sm:p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-4 text-center sm:text-left">Best Deals</h2>
-
-      {/* ADD FORM */}
+      <h2 className="text-2xl font-bold mb-4 text-center sm:text-left">
+        Best Deals
+      </h2>
       <div className="flex flex-col sm:flex-row gap-2 mb-6">
         <input
           type="text"
           placeholder="Product Name"
           value={newDeal.productName}
-          onChange={(e) => setNewDeal({ ...newDeal, productName: e.target.value })}
+          onChange={(e) =>
+            setNewDeal({ ...newDeal, productName: e.target.value })
+          }
           className="border px-3 py-2 rounded w-full sm:w-48"
         />
         <input
           type="text"
           placeholder="Category Name"
           value={newDeal.categoryName}
-          onChange={(e) => setNewDeal({ ...newDeal, categoryName: e.target.value })}
+          onChange={(e) =>
+            setNewDeal({ ...newDeal, categoryName: e.target.value })
+          }
           className="border px-3 py-2 rounded w-full sm:w-48"
         />
         <input
           type="number"
           placeholder="Discount %"
           value={newDeal.discountPercent}
-          onChange={(e) => setNewDeal({ ...newDeal, discountPercent: e.target.value })}
+          onChange={(e) =>
+            setNewDeal({ ...newDeal, discountPercent: e.target.value })
+          }
           className="border px-3 py-2 rounded w-full sm:w-32"
         />
         <button
@@ -97,8 +107,6 @@ const BestDeals = () => {
           Add
         </button>
       </div>
-
-      {/* BEST DEALS TABLE */}
       {deals.length === 0 ? (
         <p className="text-center">No best deals found.</p>
       ) : (
@@ -117,8 +125,12 @@ const BestDeals = () => {
               {deals.map((deal, index) => (
                 <tr key={deal.bestDealId} className="text-center">
                   <td className="px-2 sm:px-4 py-2 border">{index + 1}</td>
-                  <td className="px-2 sm:px-4 py-2 border">{deal.product?.productName}</td>
-                  <td className="px-2 sm:px-4 py-2 border">{deal.product?.category?.categoryName}</td>
+                  <td className="px-2 sm:px-4 py-2 border">
+                    {deal.product?.productName}
+                  </td>
+                  <td className="px-2 sm:px-4 py-2 border">
+                    {deal.product?.category?.categoryName}
+                  </td>
                   <td className="px-2 sm:px-4 py-2 border">
                     {editId === deal.bestDealId ? (
                       <input

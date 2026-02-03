@@ -71,7 +71,7 @@ const AdminProducts = () => {
 
       if (editingProduct.images.length > 0) {
         editingProduct.images.forEach((file) =>
-          formData.append("productImage", file)
+          formData.append("productImage", file),
         );
       }
 
@@ -102,7 +102,9 @@ const AdminProducts = () => {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8">
-      <h2 className="text-2xl font-bold mb-6 text-center sm:text-left">My Products</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center sm:text-left">
+        My Products
+      </h2>
 
       {products.length === 0 ? (
         <p className="text-center text-gray-500 mt-20">
@@ -117,7 +119,7 @@ const AdminProducts = () => {
             >
               <img
                 src={`${import.meta.env.VITE_API_URL}/uploads/${getImage(
-                  product.productImages
+                  product.productImages,
                 )}`}
                 className="h-28 w-28 sm:h-16 sm:w-16 object-cover rounded border shrink-0"
                 onError={(e) => (e.target.src = "/no-image.png")}
@@ -125,7 +127,9 @@ const AdminProducts = () => {
               />
 
               <div className="flex-1 w-full">
-                <p className="font-semibold text-lg sm:text-base">{product.productName}</p>
+                <p className="font-semibold text-lg sm:text-base">
+                  {product.productName}
+                </p>
                 <p className="text-xs text-gray-500 mt-1">
                   {product.category?.categoryName} • {product.brand?.brandName}
                 </p>
@@ -156,7 +160,9 @@ const AdminProducts = () => {
       {open && editingProduct && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl w-full max-w-md p-6 overflow-y-auto max-h-[90vh]">
-            <h3 className="font-bold text-lg mb-4 text-center sm:text-left">Edit Product</h3>
+            <h3 className="font-bold text-lg mb-4 text-center sm:text-left">
+              Edit Product
+            </h3>
 
             {[
               ["Product Name", "productName"],

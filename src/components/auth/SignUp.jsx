@@ -20,7 +20,7 @@ const SignUp = ({ onClose }) => {
   const { status, token, data, error } = useSelector((state) => state.auth);
 
   const [isLogin, setIsLogin] = useState(true);
-  const [loginStep, setLoginStep] = useState("login"); // "login", "forgot", "verifyOtp", "resetPassword"
+  const [loginStep, setLoginStep] = useState("login");
 
   const [showPassword, setShowPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
@@ -61,40 +61,38 @@ const SignUp = ({ onClose }) => {
     }
   }, [token, data, navigate, onClose]);
 
-  // LOGIN
   const handleLogin = (e) => {
     e.preventDefault();
     redirectedRef.current = false;
     dispatch(loginUser(loginData));
   };
 
-  // SIGNUP
   const handleSignup = async (e) => {
     e.preventDefault();
     const res = await dispatch(registerUser(userData));
 
-    if (res?.success) {
+    if (res.success) {
       toast.success("Registered successfully. Please login.");
+      setUserData({ name: "", email: "", password: "" });
       setIsLogin(true);
       setLoginStep("login");
+    } else {
+      toast.error(res.message || "Signup failed");
     }
   };
 
-  // FORGOT PASSWORD - send OTP
   const handleSendOtp = async () => {
     if (!forgotEmail) return toast.error("Please enter your email");
     await dispatch(forgotPassword(forgotEmail));
     setLoginStep("verifyOtp");
   };
 
-  // VERIFY OTP
   const handleVerifyOtp = async () => {
     if (!otp || !forgotEmail) return toast.error("Please enter OTP");
     await dispatch(verifyOtp({ email: forgotEmail, otp }));
     setLoginStep("resetPassword");
   };
 
-  // RESET PASSWORD
   const handleResetPassword = async () => {
     if (!newPassword || !confirmPassword)
       return toast.error("Please enter all password fields");
@@ -105,7 +103,6 @@ const SignUp = ({ onClose }) => {
     setIsLogin(true);
     setLoginStep("login");
 
-    // Clear forgot password states
     setForgotEmail("");
     setOtp("");
     setNewPassword("");
@@ -164,6 +161,7 @@ const SignUp = ({ onClose }) => {
                   onChange={(e) =>
                     setLoginData({ ...loginData, email: e.target.value })
                   }
+                  required
                 />
 
                 <div className="relative">
@@ -175,12 +173,15 @@ const SignUp = ({ onClose }) => {
                     onChange={(e) =>
                       setLoginData({ ...loginData, password: e.target.value })
                     }
+                    required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -258,49 +259,48 @@ const SignUp = ({ onClose }) => {
               </div>
             )}
 
-{loginStep === "resetPassword" && (
-  <div className="space-y-4 relative">
-    <input
-      type={showPassword ? "text" : "password"}
-      placeholder="New Password"
-      className="w-full border rounded-md px-4 py-3"
-      value={newPassword}
-      onChange={(e) => setNewPassword(e.target.value)}
-    />
-    <button
-      type="button"
-      onClick={() => setShowPassword(!showPassword)}
-      className="absolute right-4 top-5 text-gray-500"
-      aria-label={showPassword ? "Hide password" : "Show password"}
-    >
-      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-    </button>
+            {loginStep === "resetPassword" && (
+              <div className="space-y-4 relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="New Password"
+                  className="w-full border rounded-md px-4 py-3"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-5 text-gray-500"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
 
-    <input
-      type={showPassword ? "text" : "password"}
-      placeholder="Confirm New Password"
-      className="w-full border rounded-md px-4 py-3"
-      value={confirmPassword}
-      onChange={(e) => setConfirmPassword(e.target.value)}
-    />
-    <button
-      type="button"
-      onClick={() => setShowPassword(!showPassword)}
-      className="absolute right-4 top-20 text-gray-500"
-      aria-label={showPassword ? "Hide password" : "Show password"}
-    >
-      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-    </button>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Confirm New Password"
+                  className="w-full border rounded-md px-4 py-3"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-20 text-gray-500"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
 
-    <button
-      onClick={handleResetPassword}
-      className="w-full bg-linear-to-r from-blue-900 to-blue-500 text-white py-3 rounded-md"
-    >
-      Reset Password
-    </button>
-  </div>
-)}
-
+                <button
+                  onClick={handleResetPassword}
+                  className="w-full bg-linear-to-r from-blue-900 to-blue-500 text-white py-3 rounded-md"
+                >
+                  Reset Password
+                </button>
+              </div>
+            )}
           </>
         ) : (
           <form onSubmit={handleSignup} className="space-y-4">
@@ -309,14 +309,20 @@ const SignUp = ({ onClose }) => {
               placeholder="Name"
               className="w-full border px-4 py-3 rounded"
               value={userData.name}
-              onChange={(e) => setUserData({ ...userData, name: e.target.value })}
+              onChange={(e) =>
+                setUserData({ ...userData, name: e.target.value })
+              }
+              required
             />
             <input
               type="email"
               placeholder="Email"
               className="w-full border px-4 py-3 rounded"
               value={userData.email}
-              onChange={(e) => setUserData({ ...userData, email: e.target.value })}
+              onChange={(e) =>
+                setUserData({ ...userData, email: e.target.value })
+              }
+              required
             />
             <div className="relative">
               <input
@@ -324,13 +330,18 @@ const SignUp = ({ onClose }) => {
                 placeholder="Password"
                 className="w-full border px-4 py-3 rounded"
                 value={userData.password}
-                onChange={(e) => setUserData({ ...userData, password: e.target.value })}
+                onChange={(e) =>
+                  setUserData({ ...userData, password: e.target.value })
+                }
+                required
               />
               <button
                 type="button"
                 onClick={() => setShowSignupPassword(!showSignupPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
-                aria-label={showSignupPassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showSignupPassword ? "Hide password" : "Show password"
+                }
               >
                 {showSignupPassword ? <EyeOff /> : <Eye />}
               </button>

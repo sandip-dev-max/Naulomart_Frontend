@@ -10,8 +10,6 @@ import { toast, Toaster } from "react-hot-toast";
 
 const AdminPayments = () => {
   const dispatch = useDispatch();
-
-  // Use the myProductOrders slice of state
   const { myProductOrders, status } = useSelector((state) => state.order);
 
   useEffect(() => {
@@ -20,10 +18,8 @@ const AdminPayments = () => {
 
   const handlePaymentUpdate = async (id, newStatus) => {
     try {
-      // newStatus is expected to be lowercase 'paid' or 'unpaid'
       await dispatch(updatePaymentStatus(id, newStatus));
       toast.success("Payment status updated");
-      // Refresh orders after update
       dispatch(fetchOrdersForMyProducts());
     } catch {
       toast.error("Failed to update payment status");
@@ -34,7 +30,6 @@ const AdminPayments = () => {
     try {
       await dispatch(deleteOrder(id));
       toast.success("Order deleted successfully");
-      // Refresh orders after deletion
       dispatch(fetchOrdersForMyProducts());
     } catch {
       toast.error("Failed to delete order");
@@ -43,23 +38,16 @@ const AdminPayments = () => {
 
   if (status === STATUSES.LOADING) {
     return (
-      <p className="p-10 text-center text-gray-600">
-        Loading payments...
-      </p>
+      <p className="p-10 text-center text-gray-600">Loading payments...</p>
     );
   }
 
   if (!myProductOrders.length) {
-    return (
-      <p className="p-10 text-center text-gray-500">
-        No payments found.
-      </p>
-    );
+    return <p className="p-10 text-center text-gray-500">No payments found.</p>;
   }
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-6">
-      {/* Toaster for toast notifications */}
       <Toaster position="top-right" />
 
       <h1 className="text-2xl md:text-3xl font-bold mb-6 text-gray-800">
@@ -70,16 +58,23 @@ const AdminPayments = () => {
         <table className="min-w-full border border-gray-200">
           <thead className="bg-gray-100">
             <tr>
-              <th className="p-3 border text-left text-sm font-semibold">Product</th>
-              <th className="p-3 border text-left text-sm font-semibold">Method</th>
-              <th className="p-3 border text-left text-sm font-semibold">Status</th>
-              <th className="p-3 border text-left text-sm font-semibold">Actions</th>
+              <th className="p-3 border text-left text-sm font-semibold">
+                Product
+              </th>
+              <th className="p-3 border text-left text-sm font-semibold">
+                Method
+              </th>
+              <th className="p-3 border text-left text-sm font-semibold">
+                Status
+              </th>
+              <th className="p-3 border text-left text-sm font-semibold">
+                Actions
+              </th>
             </tr>
           </thead>
 
           <tbody className="divide-y">
             {myProductOrders.map((order) => {
-              // Normalize status to lowercase for internal use
               const paymentStatusRaw = order.payment?.paymentStatus || "unpaid";
               const paymentStatus = paymentStatusRaw.toLowerCase();
 
@@ -101,7 +96,8 @@ const AdminPayments = () => {
                           : "bg-red-100 text-red-700"
                       }`}
                     >
-                      {paymentStatus.charAt(0).toUpperCase() + paymentStatus.slice(1)}
+                      {paymentStatus.charAt(0).toUpperCase() +
+                        paymentStatus.slice(1)}
                     </span>
                   </td>
 

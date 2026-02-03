@@ -14,7 +14,7 @@ const MyOrders = () => {
 
   const handleCancel = async (orderId) => {
     try {
-      await dispatch(cancelMyOrder(orderId)); // No .unwrap()
+      await dispatch(cancelMyOrder(orderId));
       toast.success("Order cancelled successfully");
     } catch (err) {
       toast.error(err?.message || "Failed to cancel order");
@@ -40,7 +40,10 @@ const MyOrders = () => {
           const canCancel = order.orderStatus?.toLowerCase() === "pending";
 
           return (
-            <div key={order.id} className="border rounded-lg bg-white p-4 shadow">
+            <div
+              key={order.id}
+              className="border rounded-lg bg-white p-4 shadow"
+            >
               <div className="flex justify-between mb-3">
                 <p className="font-semibold">Order #{order.id}</p>
                 <p className="text-sm text-gray-600">
@@ -83,8 +86,8 @@ const MyOrders = () => {
                         canCancel
                           ? "text-yellow-600"
                           : order.orderStatus?.toLowerCase() === "cancelled"
-                          ? "text-red-600"
-                          : "text-green-600"
+                            ? "text-red-600"
+                            : "text-green-600"
                       }
                     >
                       {order.orderStatus}

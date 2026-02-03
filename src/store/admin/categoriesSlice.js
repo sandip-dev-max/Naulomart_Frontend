@@ -33,9 +33,6 @@ export const { setStatus, setError, setCategories, resetCategoriesState } =
 
 export default categoriesSlice.reducer;
 
-// ======================= Async Thunks =======================
-
-// Fetch all categories
 export const fetchCategories = () => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -47,12 +44,11 @@ export const fetchCategories = () => async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
-      setError(err.response?.data?.message || "Failed to fetch categories")
+      setError(err.response?.data?.message || "Failed to fetch categories"),
     );
   }
 };
 
-// Add a new category
 export const addCategory = (categoryName) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -60,34 +56,28 @@ export const addCategory = (categoryName) => async (dispatch, getState) => {
 
     await APIAuthenticated.post(
       "/admin/categories",
-      { categoryName }, // <-- must be an object
+      { categoryName },
       {
         headers: {
           Authorization: token,
           "Content-Type": "application/json",
         },
-      }
+      },
     );
 
     dispatch(fetchCategories());
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
-    dispatch(
-      setError(err.response?.data?.message || "Failed to add category")
-    );
+    dispatch(setError(err.response?.data?.message || "Failed to add category"));
   }
 };
 
-
-// Update a category
 export const updateCategory =
   ({ id, categoryName }) =>
   async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.LOADING));
     try {
       const { token } = getState().auth;
-
-      // Send JSON
       await APIAuthenticated.put(
         `/admin/categories/${id}`,
         { categoryName },
@@ -96,20 +86,18 @@ export const updateCategory =
             Authorization: token,
             "Content-Type": "application/json",
           },
-        }
+        },
       );
 
       dispatch(fetchCategories());
       dispatch(setStatus(STATUSES.SUCCESS));
     } catch (err) {
       dispatch(
-        setError(err.response?.data?.message || "Failed to update category")
+        setError(err.response?.data?.message || "Failed to update category"),
       );
     }
   };
 
-
-// Delete a category
 export const deleteCategory = (id) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -121,8 +109,7 @@ export const deleteCategory = (id) => async (dispatch, getState) => {
     dispatch(setStatus(STATUSES.SUCCESS));
   } catch (err) {
     dispatch(
-      setError(err.response?.data?.message || "Failed to delete category")
+      setError(err.response?.data?.message || "Failed to delete category"),
     );
   }
 };
- 

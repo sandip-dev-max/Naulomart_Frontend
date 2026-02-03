@@ -2,7 +2,6 @@ import { createSlice } from "@reduxjs/toolkit";
 import { STATUSES } from "../global/misc/statuses";
 import { API } from "../http";
 
-// Initial state
 const initialState = {
   brands: [],
   status: STATUSES.IDLE,
@@ -30,12 +29,8 @@ const brandSlice = createSlice({
 export const { setBrands, setStatus, setError } = brandSlice.actions;
 export default brandSlice.reducer;
 
-/* ================= ASYNC THUNKS ================= */
-
-// Helper to get token from state
 const getToken = (getState) => getState().auth.token || "";
 
-// Fetch all brands
 export const fetchBrands = () => async (dispatch) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
@@ -47,14 +42,13 @@ export const fetchBrands = () => async (dispatch) => {
   }
 };
 
-// Add a new brand
 export const addBrand = (formData) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
     const token = getToken(getState);
     await API.post("/admin/brands", formData, {
       headers: {
-        Authorization: token, // no 'Bearer' prefix
+        Authorization: token,
         "Content-Type": "multipart/form-data",
       },
     });
@@ -65,7 +59,6 @@ export const addBrand = (formData) => async (dispatch, getState) => {
   }
 };
 
-// Update existing brand by ID
 export const updateBrand =
   ({ id, formData }) =>
   async (dispatch, getState) => {
@@ -74,25 +67,26 @@ export const updateBrand =
       const token = getToken(getState);
       await API.put(`/admin/brands/${id}`, formData, {
         headers: {
-          Authorization: token, // no 'Bearer' prefix
+          Authorization: token,
           "Content-Type": "multipart/form-data",
         },
       });
       dispatch(fetchBrands());
       dispatch(setStatus(STATUSES.SUCCESS));
     } catch (err) {
-      dispatch(setError(err.response?.data?.message || "Failed to update brand"));
+      dispatch(
+        setError(err.response?.data?.message || "Failed to update brand"),
+      );
     }
   };
 
-// Delete brand by ID
 export const deleteBrand = (id) => async (dispatch, getState) => {
   dispatch(setStatus(STATUSES.LOADING));
   try {
     const token = getToken(getState);
     await API.delete(`/admin/brands/${id}`, {
       headers: {
-        Authorization: token, // no 'Bearer' prefix
+        Authorization: token,
       },
     });
     dispatch(fetchBrands());

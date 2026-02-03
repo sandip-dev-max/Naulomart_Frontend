@@ -41,7 +41,6 @@ const CheckoutModal = ({ isOpen, onClose, cartItems, subtotal }) => {
     }
   };
 
-
   if (!isOpen) return null;
 
   return (
