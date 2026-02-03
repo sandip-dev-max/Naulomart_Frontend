@@ -5,8 +5,6 @@ import "swiper/css/navigation";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { slides } from "../../data/home/heroData";
 
-
-
 export default function Hero() {
   return (
     <div className="w-11/12 h-1/2 mt-4 bg-black rounded-lg overflow-hidden shadow-lg">

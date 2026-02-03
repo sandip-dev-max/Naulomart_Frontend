@@ -13,9 +13,7 @@ import { addToCart } from "../../store/cartSlice";
 export default function BestDeals() {
   const dispatch = useDispatch();
 
-  const { products = [], status } = useSelector(
-    (state) => state.bestDeals
-  );
+  const { products = [], status } = useSelector((state) => state.bestDeals);
   const { token } = useSelector((state) => state.auth);
 
   useEffect(() => {
@@ -35,7 +33,6 @@ export default function BestDeals() {
     }
   };
 
-
   const handleAddToCart = (e, item) => {
     e.stopPropagation();
 
@@ -49,7 +46,7 @@ export default function BestDeals() {
         productId: Number(item.product.id),
         bestDealsId: Number(item.id),
         quantity: 1,
-      })
+      }),
     );
   };
 
@@ -63,17 +60,13 @@ export default function BestDeals() {
           modules={[Pagination]}
         >
           {products.map((item) => (
-            <SwiperSlide
-              key={item.id}
-              className="w-65! sm:w-70!"
-            >
+            <SwiperSlide key={item.id} className="w-65! sm:w-70!">
               <div className="group relative overflow-hidden rounded-2xl  bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl">
-
                 {/* IMAGE */}
                 <div className="relative h-52 w-full overflow-hidden">
                   <img
                     src={`${import.meta.env.VITE_API_URL}/uploads/${getImage(
-                      item.product?.productImages
+                      item.product?.productImages,
                     )}`}
                     alt={item.product?.productName}
                     className="h-full w-full object-cover transition-all duration-500 ease-out group-hover:blur-[2px]"
@@ -119,7 +112,6 @@ export default function BestDeals() {
                     </button>
                   </div>
                 </div>
-
               </div>
             </SwiperSlide>
           ))}

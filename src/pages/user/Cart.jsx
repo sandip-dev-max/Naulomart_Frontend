@@ -7,17 +7,17 @@ import {
   deleteCartItem,
 } from "../../store/cartSlice";
 import { STATUSES } from "../../global/misc/statuses";
+import CheckoutModal from "../../components/cart/CheckoutModal";
 
 const Cart = () => {
   const dispatch = useDispatch();
-
-  const {
-    items = [],
-    subtotal = 0,
-    status,
-  } = useSelector((state) => state.cart);
+  const { items = [], subtotal = 0, status: cartStatus } = useSelector(
+    (state) => state.cart
+  );
 
   const [loadingItemId, setLoadingItemId] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const debounceRef = useRef(null);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ const Cart = () => {
     setLoadingItemId(null);
   };
 
-  if (status === STATUSES.LOADING && items.length === 0) {
+  if (cartStatus === STATUSES.LOADING && items.length === 0) {
     return (
       <div className="p-20 text-center text-gray-500">Loading your cart...</div>
     );
@@ -74,7 +74,6 @@ const Cart = () => {
 
           {items.map((item) => {
             const imageName = getFirstImage(item.product?.productImages);
-
             const isLoading = loadingItemId === item.productId;
 
             return (
@@ -140,8 +139,7 @@ const Cart = () => {
 
                     <div className="flex items-center gap-4">
                       <p className="font-semibold">
-                        Rs{" "}
-                        {(
+                        Rs {(
                           Number(item.product?.productPrice) * item.quantity
                         ).toFixed(2)}
                       </p>
@@ -163,24 +161,36 @@ const Cart = () => {
           })}
         </div>
 
-        <div className="md:w-1/3 bg-white p-6 rounded-lg shadow-sm h-fit">
-          <div className="flex justify-between mb-2">
+        <div className="md:w-1/3 bg-white p-6 rounded-lg shadow-sm h-fit space-y-4">
+          <div className="flex justify-between font-bold text-lg">
             <span>Total Items</span>
             <span>{items.reduce((sum, i) => sum + i.quantity, 0)}</span>
           </div>
-
-          <hr className="my-4" />
 
           <div className="flex justify-between font-bold text-lg">
             <span>Total</span>
             <span>Rs {Number(subtotal).toFixed(2)}</span>
           </div>
 
-          <button className="mt-6 w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            disabled={items.length === 0}
+            className="mt-6 w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 disabled:opacity-50"
+          >
             Proceed to Checkout
           </button>
         </div>
       </div>
+
+      {/* Checkout Modal */}
+      {isModalOpen && (
+        <CheckoutModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          cartItems={items}
+          subtotal={subtotal}
+        />
+      )}
     </div>
   );
 };

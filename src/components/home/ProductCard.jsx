@@ -1,13 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
 
-const ProductCard = ({
-  id,
-  image,
-  title,
-  description,
-  price,
-}) => {
+const ProductCard = ({ id, image, title, description, price }) => {
   const dispatch = useDispatch();
   const { token } = useSelector((state) => state.auth);
 
@@ -23,13 +17,12 @@ const ProductCard = ({
       addToCart({
         productId: Number(id),
         quantity: 1,
-      })
+      }),
     );
   };
 
   return (
     <div className="group relative w-full sm:w-65 md:w-70 overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl">
-
       <div className="relative h-52 w-full overflow-hidden">
         <img
           src={image}
@@ -40,9 +33,7 @@ const ProductCard = ({
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4 text-white translate-y-6 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-          <h3 className="text-base font-semibold leading-tight">
-            {title}
-          </h3>
+          <h3 className="text-base font-semibold leading-tight">{title}</h3>
           <p className="mt-1 text-xs text-gray-200 line-clamp-2">
             {description}
           </p>
@@ -55,9 +46,7 @@ const ProductCard = ({
         </h2>
 
         <div className="mt-2 flex items-center justify-between">
-          <p className="text-base font-semibold text-gray-900">
-            Rs {price}
-          </p>
+          <p className="text-base font-semibold text-gray-900">Rs {price}</p>
 
           <button
             onClick={handleAddToCart}

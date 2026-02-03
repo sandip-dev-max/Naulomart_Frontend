@@ -22,7 +22,7 @@ const Footer = () => {
             <div className="flex flex-col gap-2">
               <Link to="/" className="inline-flex items-center">
                 <img
-                  src="/logo1.png"
+                  src="/logo2.png"
                   alt="NauloMart Logo"
                   className="h-12 w-auto"
                 />

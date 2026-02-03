@@ -1,4 +1,4 @@
- import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+ import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 
 export const quickLinks = [
   { label: "Home", to: "/" },
@@ -16,13 +16,12 @@ export const supportLinks = [
 
 export const contactInfo = [
   "Kathmandu, Nepal",
-  "+977 9800000000",
+  "+977 98",
   "support@naulomart.com",
 ];
 
 export const socialIcons = [
   { Icon: FaFacebookF, to: "#" },
-  { Icon: FaTwitter, to: "#" },
   { Icon: FaInstagram, to: "#" },
-  { Icon: FaLinkedinIn, to: "#" },
+  { Icon: FaTiktok, to: "#" },
 ];

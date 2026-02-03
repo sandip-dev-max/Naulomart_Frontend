@@ -19,6 +19,12 @@ export const menuItems = [
         visible: ["admin", "superadmin"],
       },
       {
+        icon: FaProductHunt,
+        label: "Brands",
+        path: "/admin/brand",
+        visible: ["admin", "superadmin"],
+      },
+      {
         icon: FaShoppingCart,
         label: "Orders",
         path: "/admin/orders",

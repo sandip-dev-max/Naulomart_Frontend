@@ -17,6 +17,12 @@ export const NavData = [
     path: "/admin",
     visible: ["admin", "superadmin"],
   },
+  {
+    id: 4,
+    title: "My Orders",
+    path: "/my-orders",
+    visible: ["user", "admin", "superadmin"],
+  }
 ];
 
 

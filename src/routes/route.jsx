@@ -24,6 +24,9 @@ import AdminProfile from "../pages/admin/AdminProfile";
 import SignUp from "../components/auth/SignUp";
 import Categories from "../pages/admin/Categories";
 import BestDeals from "../pages/admin/BestDeals";
+import AdminPayments from "../pages/admin/AdminPayments";
+import MyOrders from "../pages/user/MyOrders";
+import PostBrand from "../pages/admin/PostBrand";
 
 
 export const router = createBrowserRouter([
@@ -40,6 +43,7 @@ export const router = createBrowserRouter([
       { path: "/brand/:brandName", element: <BrandProducts /> },
       { path: "/signup", element: <SignUp /> },
       { path: "/search", element: <Search /> },
+      { path: "my-orders", element: <MyOrders /> },
     ],
   },
 
@@ -53,6 +57,8 @@ export const router = createBrowserRouter([
       { path: "orders", element: <AdminOrders /> },
       { path: "postproducts", element: <PostProducts />},
       { path: "categories", element: <Categories />},
+      { path: "payments", element: <AdminPayments /> },
+      { path: "brand", element: <PostBrand />},
 
       /* ========== SUPER ADMIN ONLY ========== */
       {

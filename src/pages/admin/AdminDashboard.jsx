@@ -28,14 +28,14 @@ const AdminDashboard = () => {
     { title: "Products", value: stats.totalProducts },
     { title: "Orders", value: stats.totalOrders },
     { title: "Best Deals", value: stats.totalBestDeals },
-    { title: "Revenue", value: `₹ ${stats.totalRevenue}` },
+    { title: "Revenue", value: `₹ ${stats.totalRevenue.toLocaleString()}` },
   ];
 
   return (
-    <div className="p-8 space-y-10">
-      <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+    <div className="p-8 space-y-20">
+      <h1 className="text-3xl font-bold">Dashboard</h1>
 
-      {/* Stats Cards */}
+      {/* ================= STATS ================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {cards.map((card) => (
           <div
@@ -48,33 +48,33 @@ const AdminDashboard = () => {
         ))}
       </div>
 
-      {/* Recent Orders */}
+      {/* ================= SELLER REVENUE ================= */}
       <div className="bg-white shadow-md rounded-xl p-6">
-        <h2 className="text-xl font-semibold mb-4">Recent Orders</h2>
+        <h2 className="text-xl font-semibold mb-4">
+          Seller Revenue
+        </h2>
 
-        {stats.recentOrders && stats.recentOrders.length > 0 ? (
+        {stats.revenueBySeller?.length ? (
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b">
-                <th className="py-2 text-left">Order ID</th>
-                <th className="text-left">User</th>
-                <th className="text-left">Amount</th>
-                <th className="text-left">Status</th>
+                <th scope="col" className="py-2 text-left">Seller ID</th>
+                <th scope="col" className="text-left">Revenue</th>
               </tr>
             </thead>
             <tbody>
-              {stats.recentOrders.map((order) => (
-                <tr key={order.id} className="border-b">
-                  <td className="py-2">{order.id}</td>
-                  <td>{order.userId}</td>
-                  <td>₹ {order.totalAmount}</td>
-                  <td className="capitalize">{order.orderStatus}</td>
+              {stats.revenueBySeller.map((seller) => (
+                <tr key={seller.sellerId} className="border-b">
+                  <td className="py-2">{seller.sellerName}</td>
+                  <td>₹ {Number(seller.revenue).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
-          <p className="text-gray-500">No recent orders available.</p>
+          <p className="text-gray-500">
+            No seller revenue data available.
+          </p>
         )}
       </div>
     </div>
