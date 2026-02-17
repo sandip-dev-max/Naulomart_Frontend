@@ -8,7 +8,7 @@ const TopBar = () => {
 
         <div className="hidden md:flex items-center gap-2 min-w-35">
           <Phone className="h-4 w-4" aria-hidden="true" />
-          <span className="font-medium">+977 9800000000</span>
+          <span className="font-medium">+977 9845970307</span>
         </div>
 
         <div className=" flex items-center gap-2 justify-center flex-1">

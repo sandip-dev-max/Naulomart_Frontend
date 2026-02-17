@@ -42,13 +42,6 @@ const BecomeaSeller = () => {
               Become a Seller on NauloMart
             </h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Already have an account?{" "}
-              <button className="text-blue-500 hover:underline font-medium">
-                Login
-              </button>
-            </p>
-
             <h3 className="text-lg font-semibold text-center mt-6 text-gray-700">
               Contact Us for Access
             </h3>
