@@ -1,7 +1,14 @@
+import hero1 from "../../assets/hero/1.jpg";
+import hero2 from "../../assets/hero/2.jpg";
+import hero3 from "../../assets/hero/3.jpg";
+import hero4 from "../../assets/hero/4.jpg";
+import hero5 from "../../assets/hero/5.jpg";
+
+
 export const slides = [
-  "./hero/1.jpg",
-  "./hero/2.jpg",
-  "./hero/3.jpg",
-  "./hero/4.jpg",
-  "./hero/5.jpg",
+  hero1,
+  hero2,
+  hero3,
+  hero4,
+  hero5,
 ];

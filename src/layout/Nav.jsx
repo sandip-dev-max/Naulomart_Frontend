@@ -8,6 +8,7 @@ import SignUp from "../components/auth/SignUp";
 import { logOut } from "../store/authSlice";
 import { fetchMyCart } from "../store/cartSlice";
 import toast from "react-hot-toast";
+import logo1 from "../assets/logo1.png";
 
 const Nav = () => {
   const dispatch = useDispatch();
@@ -43,7 +44,7 @@ const Nav = () => {
           <div className="flex items-center justify-between gap-4">
             <Link to="/" className="flex items-center">
               <img
-                src="/logo1.png"
+                src={logo1}
                 alt="NauloMart Logo"
                 className="h-20 w-auto object-contain"
               />

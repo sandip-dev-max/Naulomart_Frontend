@@ -121,7 +121,7 @@ const PostBrand = () => {
             <div className="flex items-center gap-3">
               {brand.brandImage && (
                 <img
-                  src={`http://localhost:5050/uploads/${brand.brandImage}`}
+                  src={`https://www.naulomart.com/uploads/${brand.brandImage}`}
                   alt={brand.brandName}
                   className="w-12 h-12 rounded object-cover"
                 />

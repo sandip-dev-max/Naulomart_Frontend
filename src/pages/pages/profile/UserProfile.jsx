@@ -37,7 +37,7 @@ const UserProfile = () => {
             <img
               src={
                 profile.profileImage
-                  ? `${import.meta.env.VITE_API_URL}/uploads/${profile.profileImage}`
+                  ? `https://www.naulomart.com/uploads/${profile.profileImage}`
                   : "/avatar.png"
               }
               alt="profile"
@@ -100,7 +100,7 @@ const EditUserModal = ({ user, onClose }) => {
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(
     user.profileImage
-      ? `${import.meta.env.VITE_API_URL}/uploads/${user.profileImage}`
+      ? `https://www.naulomart.com/uploads/${user.profileImage}`
       : "/avatar.png",
   );
 

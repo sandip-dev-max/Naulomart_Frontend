@@ -1,5 +1,6 @@
 import { contactInfo, socialIcons } from "../data/footer/data";
 import { Link } from "react-router-dom";
+import logo2 from "../assets/logo2.png";
 
 const Footer = () => {
   return (
@@ -21,7 +22,7 @@ const Footer = () => {
             <div className="flex flex-col gap-2">
               <Link to="/" className="inline-flex items-center">
                 <img
-                  src="/logo2.png"
+                  src={logo2}
                   alt="NauloMart Logo"
                   className="h-12 w-auto"
                 />

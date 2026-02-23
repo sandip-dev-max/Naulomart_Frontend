@@ -44,7 +44,7 @@ const AdminProfile = () => {
           <img
             src={
               selectedAdmin.profileImage
-                ? `${import.meta.env.VITE_API_URL}/uploads/${selectedAdmin.profileImage}`
+                ? `https://www.naulomart.com/uploads/${selectedAdmin.profileImage}`
                 : "/avatar.png"
             }
             className="h-20 w-20 rounded-full object-cover ring-4 ring-white/40"
@@ -109,7 +109,7 @@ const EditAdminModal = ({ admin, onClose }) => {
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(
     admin.profileImage
-      ? `${import.meta.env.VITE_API_URL}/uploads/${admin.profileImage}`
+      ? `https://www.naulomart.com/uploads/${admin.profileImage}`
       : "/avatar.png",
   );
 

@@ -118,7 +118,7 @@ const AdminProducts = () => {
               className="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-white border rounded-xl p-4 shadow-sm"
             >
               <img
-                src={`${import.meta.env.VITE_API_URL}/uploads/${getImage(
+                src={`https://www.naulomart.com/uploads/${getImage(
                   product.productImages,
                 )}`}
                 className="h-28 w-28 sm:h-16 sm:w-16 object-cover rounded border shrink-0"

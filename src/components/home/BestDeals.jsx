@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchBestDeals } from "../../store/bestDealSlice";
 import { STATUSES } from "../../global/misc/statuses";
 import { addToCart } from "../../store/cartSlice";
+import { FaCartPlus } from "react-icons/fa";
 
 export default function BestDeals() {
   const dispatch = useDispatch();
@@ -65,7 +66,7 @@ export default function BestDeals() {
                 {/* IMAGE */}
                 <div className="relative h-52 w-full overflow-hidden">
                   <img
-                    src={`${import.meta.env.VITE_API_URL}/uploads/${getImage(
+                    src={`https://www.naulomart.com/uploads/${getImage(
                       item.product?.productImages,
                     )}`}
                     alt={item.product?.productName}
@@ -106,9 +107,9 @@ export default function BestDeals() {
 
                     <button
                       onClick={(e) => handleAddToCart(e, item)}
-                      className="rounded-lg bg-black px-3 py-1.5 text-xs font-medium text-white translate-y-4 opacity-0 transition-all duration-300 delay-100 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-gray-900"
+                      className="flex items-center gap-2 rounded-lg bg-black px-4 py-2 text-xs font-medium text-white transition active:scale-95"
                     >
-                      Add to Cart
+                      <FaCartPlus />
                     </button>
                   </div>
                 </div>

@@ -16,6 +16,8 @@ import Hero from "../../components/home/Hero";
 import Categories from "../../components/home/Categories";
 import ProductCard from "../../components/home/ProductCard";
 
+import home from "../../assets/home.png";
+
 const Home = () => {
   const dispatch = useDispatch();
 
@@ -110,7 +112,7 @@ const Home = () => {
             <Brand
               key={brand.id}
               title={brand.brandName}
-              image={`${import.meta.env.VITE_API_URL}/uploads/${brand.brandImage}`}
+              image={`https://www.naulomart.com/uploads/${brand.brandImage}`}
               description={`Shop ${brand.brandName} products`}
             />
           ))}
@@ -118,7 +120,7 @@ const Home = () => {
 
       <div className="relative mt-7 w-full h-[80vh] md:h-[90vh] lg:h-screen overflow-hidden">
         <img
-          src="./home.png"
+          src={home}
           alt="home"
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-200"
         />
@@ -171,7 +173,7 @@ const Home = () => {
                 price={product.productPrice}
                 image={
                   imageName
-                    ? `${import.meta.env.VITE_API_URL}/uploads/${imageName}`
+                    ? `https://www.naulomart.com/uploads/${imageName}`
                     : "/no-image.png"
                 }
               />

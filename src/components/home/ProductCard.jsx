@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
+import { FaCartPlus } from "react-icons/fa";
 
 const ProductCard = ({ id, image, title, description, price }) => {
   const dispatch = useDispatch();
@@ -50,9 +51,10 @@ const ProductCard = ({ id, image, title, description, price }) => {
 
           <button
             onClick={handleAddToCart}
-            className="rounded-lg bg-black px-3 py-1.5 text-xs font-medium text-white translate-y-4 opacity-0 transition-all duration-300 delay-100 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-gray-900"
+            className="rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition active:scale-95"
+
           >
-            Add to Cart
+            <FaCartPlus />
           </button>
         </div>
       </div>

@@ -99,7 +99,7 @@ const BrandProducts = () => {
                 discountPercent={item.discountPercent}
                 image={
                   imageName
-                    ? `${import.meta.env.VITE_API_URL}/uploads/${imageName}`
+                    ? `https://www.naulomart.com/uploads/${imageName}`
                     : "/no-image.png"
                 }
               />

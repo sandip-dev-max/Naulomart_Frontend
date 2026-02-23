@@ -1,12 +1,13 @@
 import { FaWhatsapp, FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import become from "../../assets/Become.png";
 
 const BecomeaSeller = () => {
   return (
     <div>
       <section className="relative w-full min-h-screen overflow-hidden">
         <img
-          src="./Become a Seller.png"
+          src={become}
           alt="Become a Seller"
           className="absolute inset-0 w-full h-full object-cover"
         />
